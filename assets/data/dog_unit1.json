@@ -1,0 +1,299 @@
+{
+  "packId": "core_dog",
+  "species": "dog",
+  "unitId": "dog_u1",
+  "order": 1,
+  "isPaid": false,
+  "titleJa": "お迎え＆食卓のキケン",
+  "subtitleJa": "ワンちゃんと安心して暮らす基本をチェックしよう",
+  "rewardItemId": "item_dog_bed_01",
+  "rewardItemNameJa": "あったかお迎えクッション",
+  "lessons": [
+    {
+      "lessonId": "dog_u1_l1",
+      "order": 1,
+      "titleJa": "食卓から落ちやすい危険な食べ物",
+      "icon": "food",
+      "questions": [
+        {
+          "id": "q_dog_u1_l1_1",
+          "type": "scenario_choice",
+          "promptJa": "すき焼きの煮汁（玉ねぎ入り）がテーブルにぽたり。ワンちゃんが舐めようとしているよ！",
+          "options": [
+            { "id": "a", "textJa": "玉ねぎの具が入っていなければ汁だけなら大丈夫", "isCorrect": false },
+            { "id": "b", "textJa": "煮汁にも危険な成分が溶け出しているので、すぐ拭き取って止める", "isCorrect": true },
+            { "id": "c", "textJa": "加熱してあるので問題ない", "isCorrect": false }
+          ],
+          "explanationJa": "玉ねぎや長ねぎの成分は加熱しても壊れず、煮汁やハンバーグ・カレーなどにも溶け出します。犬の赤血球に悪影響を与える恐れがあるため厳禁です。",
+          "unlockGuideId": "guide_onion",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l1_2",
+          "type": "food_judge",
+          "itemNameJa": "ぶどう・レーズン",
+          "promptJa": "ワンちゃんにあげていい？",
+          "correctLevel": "danger",
+          "explanationJa": "ぶどうやレーズン（パンに入ったものも含む）は犬に急性の腎機能障害を引き起こす恐れがあります。皮をむいてもNGです。",
+          "unlockGuideId": "guide_grape",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l1_3",
+          "type": "food_judge",
+          "itemNameJa": "キシリトール入りガム・お菓子",
+          "promptJa": "ワンちゃんが口にしても大丈夫？",
+          "correctLevel": "danger",
+          "explanationJa": "キシリトールは犬では急激な低血糖などを引き起こす危険があります。カバンの中やテーブルに置いたガムの誤食に特に注意しましょう。",
+          "unlockGuideId": "guide_xylitol",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l1_4",
+          "type": "food_judge",
+          "itemNameJa": "チョコレート・ココア",
+          "promptJa": "ワンちゃんにあげていい？",
+          "correctLevel": "danger",
+          "explanationJa": "カカオの成分は犬にとって中毒の原因になります。特にビターチョコは濃度が高いため少量でも危険です。",
+          "unlockGuideId": "guide_chocolate",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l1_5",
+          "type": "step_order",
+          "promptJa": "ワンちゃんが危険な食べ物を飲み込んでしまったかも！正しい行動の順番は？",
+          "steps": [
+            { "id": "s1", "textJa": "残りの食べ物を片付け「何を・いつ・どれくらい」食べたか確認する" },
+            { "id": "s2", "textJa": "自宅で無理に吐かせず、すぐに動物病院へ電話する" },
+            { "id": "s3", "textJa": "パッケージや成分表示を持って病院の指示に従う" }
+          ],
+          "correctOrder": ["s1", "s2", "s3"],
+          "explanationJa": "食塩などで無理に吐かせるのは危険です。正確な情報（量や成分表）をメモして、すぐに動物病院へ連絡するのが一番安全です。",
+          "unlockGuideId": "guide_chocolate",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        }
+      ]
+    },
+    {
+      "lessonId": "dog_u1_l2",
+      "order": 2,
+      "titleJa": "あげてOK？ちょっと注意な食材",
+      "icon": "apple",
+      "questions": [
+        {
+          "id": "q_dog_u1_l2_1",
+          "type": "food_judge",
+          "itemNameJa": "りんご（種と芯を除いた果肉・少量）",
+          "promptJa": "おやつとして少しあげるなら？",
+          "correctLevel": "caution",
+          "explanationJa": "種や芯は避け、小さくカットした果肉を少量なら一般的に楽しめます。丸呑みしない大きさに切るのがポイントです。",
+          "unlockGuideId": "guide_apple",
+          "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l2_2",
+          "type": "food_judge",
+          "itemNameJa": "鶏の加熱した骨（手羽先・フライドチキンなど）",
+          "promptJa": "ワンちゃんにあげていい？",
+          "correctLevel": "danger",
+          "explanationJa": "加熱した鶏の骨は噛むと縦に鋭く割れやすく、口や喉・消化管を傷つける恐れがあります。ゴミ箱のフタ対策も大切です。",
+          "unlockGuideId": "guide_cooked_bone",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l2_3",
+          "type": "food_judge",
+          "itemNameJa": "味付けなしの茹でた鶏ささみ（少量）",
+          "promptJa": "ごほうびとして少しあげるなら？",
+          "correctLevel": "caution",
+          "explanationJa": "塩分や調味料を使わず、中までしっかり加熱して冷ました少量ならおやつに向いています。おやつは1日の必要カロリーの10〜20%以内が目安です。",
+          "unlockGuideId": "guide_chicken",
+          "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l2_4",
+          "type": "scenario_choice",
+          "promptJa": "ドッグフードの袋に書かれた「総合栄養食」ってどういう意味？",
+          "options": [
+            { "id": "a", "textJa": "おやつと混ぜないと栄養が足りないフード", "isCorrect": false },
+            { "id": "b", "textJa": "そのフードと新鮮なお水だけで必要な栄養バランスが整う主食", "isCorrect": true }
+          ],
+          "explanationJa": "「総合栄養食」は犬のライフステージ（子犬用・成犬用・シニア用）に合わせて設計されています。基本はこれと新鮮な水でしっかり栄養が摂れます。",
+          "unlockGuideId": "guide_complete_food",
+          "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l2_5",
+          "type": "scenario_choice",
+          "promptJa": "ワンちゃんに人間用の牛乳をあげてもいい？",
+          "options": [
+            { "id": "a", "textJa": "犬も乳糖でお腹がゆるくなりやすいので、犬用ミルクを選ぶ", "isCorrect": true },
+            { "id": "b", "textJa": "犬は牛乳が大好きなのでそのまま毎日あげてOK", "isCorrect": false }
+          ],
+          "explanationJa": "犬も乳糖を消化しにくい子が多く、人間用牛乳で下痢をすることがあります。与える場合はペット用ミルクを選びましょう。",
+          "unlockGuideId": "guide_milk",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": false
+        }
+      ]
+    },
+    {
+      "lessonId": "dog_u1_l3",
+      "order": 3,
+      "titleJa": "子犬のお部屋セーフティ",
+      "icon": "home",
+      "questions": [
+        {
+          "id": "q_dog_u1_l3_1",
+          "type": "scenario_choice",
+          "promptJa": "つるつる滑るフローリングのお部屋、ワンちゃんの足腰にはどう？",
+          "options": [
+            { "id": "a", "textJa": "掃除しやすいのでそのままが一番", "isCorrect": false },
+            { "id": "b", "textJa": "滑ると関節や膝に負担がかかるため、滑り止めマットを敷くと安心", "isCorrect": true }
+          ],
+          "explanationJa": "フローリングでの転倒や踏ん張りは、特に小型犬や柴犬の膝・腰に負担をかけます。よく歩く場所だけでも滑り止め対策をすると安心です。",
+          "unlockGuideId": "guide_dog_floor",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l3_2",
+          "type": "body_match",
+          "promptJa": "子犬が噛んだり飲み込んだりしやすい「お部屋の要注意アイテム」は？",
+          "options": [
+            { "id": "a", "textJa": "充電コード・靴下・小さなプラスチック部品", "isCorrect": true },
+            { "id": "b", "textJa": "しっかり固定された木製サークル", "isCorrect": false },
+            { "id": "c", "textJa": "サイズに合った犬用ベッド", "isCorrect": false }
+          ],
+          "explanationJa": "好奇心旺盛な時期は何でも口で確認します。電源コードにはカバーをつけ、靴下やティッシュは届かない高さに片付けましょう。",
+          "unlockGuideId": "guide_dog_room",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l3_3",
+          "type": "scenario_choice",
+          "promptJa": "お留守番のとき、お部屋の安全を守るために役立つのは？",
+          "options": [
+            { "id": "a", "textJa": "危険物を片付け、落ち着けるサークルやクレートに慣らしておく", "isCorrect": true },
+            { "id": "b", "textJa": "おもちゃを何十個も床いっぱいに散らばらせる", "isCorrect": false }
+          ],
+          "explanationJa": "普段からサークルやクレートを「安心できる自分の巣」として楽しく慣らしておくと、お留守番だけでなく将来の防災避難時にも大変役立ちます。",
+          "unlockGuideId": "guide_dog_room",
+          "sourceRef": "環境省 人とペットの災害対策ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l3_4",
+          "type": "scenario_choice",
+          "promptJa": "人間の常備薬（風邪薬や痛み止め）をテーブルに置いたままにすると？",
+          "options": [
+            { "id": "a", "textJa": "苦いので犬は絶対に食べない", "isCorrect": false },
+            { "id": "b", "textJa": "糖衣錠など甘い薬もあり誤飲事故が多いため、必ずフタ付きケースへしまう", "isCorrect": true }
+          ],
+          "explanationJa": "人間の薬は体重の軽い犬にとってごく少量でも危険です。特に糖衣錠や湿布薬の誤飲事故は多く、必ず高い戸棚やケースに保管しましょう。",
+          "unlockGuideId": "guide_dog_room",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_dog_u1_l3_5",
+          "type": "scenario_choice",
+          "promptJa": "ワンちゃんがソファやベッドから勢いよく飛び降りるのは？",
+          "options": [
+            { "id": "a", "textJa": "元気な証拠なので何度でもOK", "isCorrect": false },
+            { "id": "b", "textJa": "前足や腰を痛めやすいため、ステップを置くか抱っこで降ろすと安心", "isCorrect": true }
+          ],
+          "explanationJa": "段差からの飛び降りは骨折やヘルニアの原因になりやすいです。ペット用ステップを置いたり、床でくつろげる環境づくりがおすすめです。",
+          "unlockGuideId": "guide_dog_floor",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": false
+        }
+      ]
+    },
+    {
+      "lessonId": "dog_u1_l4",
+      "order": 4,
+      "titleJa": "お迎え初日と日本の登録ルール",
+      "icon": "sparkle",
+      "questions": [
+        {
+          "id": "q_dog_u1_l4_1",
+          "type": "scenario_choice",
+          "promptJa": "ワンちゃんをお迎えした日、まず一番大切な接し方は？",
+          "options": [
+            { "id": "a", "textJa": "初日からたくさん抱っこして友達を呼んでお祝いする", "isCorrect": false },
+            { "id": "b", "textJa": "新しい環境に慣れるまで、静かに休める時間をつくる", "isCorrect": true }
+          ],
+          "explanationJa": "お迎え直後は緊張と疲れがいっぱいです。まずは安心できる寝床でゆっくり休ませ、少しずつ家族のペースに慣れてもらいましょう。",
+          "unlockGuideId": "guide_dog_firstday",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l4_2",
+          "type": "scenario_choice",
+          "promptJa": "日本で犬をお迎えしたら、法律で決まっている大切な手続きは？",
+          "options": [
+            { "id": "a", "textJa": "特になにも手続きはいらない", "isCorrect": false },
+            { "id": "b", "textJa": "市区町村への「犬の登録」と、年1回の狂犬病予防注射", "isCorrect": true }
+          ],
+          "explanationJa": "狂犬病予防法により、生後91日以上の犬は取得から30日以内に市区町村への登録（マイクロチップ登録が特例になる自治体あり）と、年1回の狂犬病予防注射が義務付けられています。",
+          "unlockGuideId": "guide_dog_law",
+          "sourceRef": "厚生労働省・環境省 狂犬病予防法関連公開資料",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l4_3",
+          "type": "scenario_choice",
+          "promptJa": "トイレを失敗してしまったとき、一番上手な対応は？",
+          "options": [
+            { "id": "a", "textJa": "大きな声で叱って失敗した場所を見せる", "isCorrect": false },
+            { "id": "b", "textJa": "黙って静かに片付け、トイレシートでできたときにたっぷり褒める", "isCorrect": true }
+          ],
+          "explanationJa": "叱ると「排泄すること自体が悪い」と誤解して隠れてするようになることがあります。成功した瞬間に笑顔で褒めておやつをあげるのが近道です。",
+          "unlockGuideId": "guide_dog_firstday",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l4_4",
+          "type": "scenario_choice",
+          "promptJa": "子犬のワクチンプログラムが終わる前のお散歩はどうする？",
+          "options": [
+            { "id": "a", "textJa": "すぐ公園の地面を自由に歩かせてOK", "isCorrect": false },
+            { "id": "b", "textJa": "地面は避け、獣医師のOKが出るまでは「抱っこ散歩」で外の音に慣らす", "isCorrect": true }
+          ],
+          "explanationJa": "ワクチン完了前は感染症リスクがあるため地面は避けつつ、抱っこやスリングで車や人の音に触れると社会化にとても役立ちます（開始時期は動物病院に確認しましょう）。",
+          "unlockGuideId": "guide_dog_firstday",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_dog_u1_l4_5",
+          "type": "step_order",
+          "promptJa": "犬をお迎えしてからの安心スタート手順を並べてみよう",
+          "steps": [
+            { "id": "s1", "textJa": "落ち着ける寝床とトイレを整え、静かにお迎えする" },
+            { "id": "s2", "textJa": "かかりつけの動物病院を見つけて健康チェックとワクチン相談をする" },
+            { "id": "s3", "textJa": "市区町村への登録・マイクロチップ情報変更・狂犬病予防注射を進める" }
+          ],
+          "correctOrder": ["s1", "s2", "s3"],
+          "explanationJa": "環境づくり → かかりつけ医づくり → 登録手続きの順に進めると、初めての迎犬でも慌てず安心です。",
+          "unlockGuideId": "guide_dog_law",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        }
+      ]
+    }
+  ]
+}

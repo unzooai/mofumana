@@ -1,0 +1,304 @@
+{
+  "packId": "core_cat",
+  "species": "cat",
+  "unitId": "cat_u1",
+  "order": 1,
+  "isPaid": false,
+  "titleJa": "お迎え＆おうち危険チェック",
+  "subtitleJa": "おうちの中の「ちょっと危ない」を一緒に見つけよう",
+  "rewardItemId": "item_cat_bed_01",
+  "rewardItemNameJa": "ふわふわお迎えベッド",
+  "lessons": [
+    {
+      "lessonId": "cat_u1_l1",
+      "order": 1,
+      "titleJa": "お部屋に置いてはいけない植物",
+      "icon": "flower",
+      "questions": [
+        {
+          "id": "q_cat_u1_l1_1",
+          "type": "scenario_choice",
+          "promptJa": "お祝いにもらった花束にユリが入っていたよ。どう飾るのが安心？",
+          "options": [
+            { "id": "a", "textJa": "猫が届かない高い棚の上なら飾ってOK", "isCorrect": false },
+            { "id": "b", "textJa": "花粉や花瓶の水も危険なので、お部屋には置かない", "isCorrect": true },
+            { "id": "c", "textJa": "花びらだけ取っておけば大丈夫", "isCorrect": false }
+          ],
+          "explanationJa": "ユリ科の植物は花びら・葉・花粉・花瓶の水まで猫にとって非常に危険です。高い場所でも花粉が落ちるため、猫のいるお部屋には置かないのが安心です。",
+          "unlockGuideId": "guide_cat_lily",
+          "sourceRef": "環境省 適正飼養ガイドライン・公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l1_2",
+          "type": "food_judge",
+          "itemNameJa": "ユリ・チューリップ（花・葉・花粉）",
+          "promptJa": "猫ちゃんのいるお部屋に置いていい？",
+          "correctLevel": "danger",
+          "explanationJa": "ユリ科の植物は少量でも腎臓に重い負担をかける恐れがあります。チューリップやヒヤシンスも同様に避けましょう。",
+          "unlockGuideId": "guide_cat_lily",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l1_3",
+          "type": "scenario_choice",
+          "promptJa": "観葉植物のポトスをリビングに置きたいな。猫ちゃんにとってどう？",
+          "options": [
+            { "id": "a", "textJa": "緑なら猫草と同じなので安心", "isCorrect": false },
+            { "id": "b", "textJa": "口にすると口内刺激などの恐れがあり、置かないのが無難", "isCorrect": true }
+          ],
+          "explanationJa": "ポトスやアイビー、モンステラなど身近な観葉植物にも猫が噛むと刺激になる成分が含まれます。植物を楽しみたいときは「猫草（えん麦など）」を選びましょう。",
+          "unlockGuideId": "guide_cat_plants",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l1_4",
+          "type": "scenario_choice",
+          "promptJa": "お部屋でアロマディフューザー（精油）を焚きたいとき、猫がいる部屋では？",
+          "options": [
+            { "id": "a", "textJa": "天然100%の精油なら猫にも優しい", "isCorrect": false },
+            { "id": "b", "textJa": "猫は精油成分を分解しにくいため、同じ部屋での使用は避ける", "isCorrect": true }
+          ],
+          "explanationJa": "完全肉食動物の猫は、植物由来の精油成分を肝臓で分解するのがとても苦手です。天然100%でも負担になるため、猫の生活空間では控えるのが安心です。",
+          "unlockGuideId": "guide_cat_aroma",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l1_5",
+          "type": "step_order",
+          "promptJa": "もし猫ちゃんがユリの花粉を体につけてしまったら？正しい順番に並べてみよう",
+          "steps": [
+            { "id": "s1", "textJa": "猫が舐めないようにすぐ別室へ移す・保護する" },
+            { "id": "s2", "textJa": "かかりつけの動物病院にすぐ電話して指示を仰ぐ" },
+            { "id": "s3", "textJa": "病院の指示に従って受診する（自宅での無理な処置はしない）" }
+          ],
+          "correctOrder": ["s1", "s2", "s3"],
+          "explanationJa": "花粉は毛づくろいで口に入りやすいです。まずは舐めさせず、自己判断で無理に吐かせたりせず、すぐに動物病院へ連絡しましょう。",
+          "unlockGuideId": "guide_cat_lily",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        }
+      ]
+    },
+    {
+      "lessonId": "cat_u1_l2",
+      "order": 2,
+      "titleJa": "食卓の「ちょっと一口」に要注意",
+      "icon": "food",
+      "questions": [
+        {
+          "id": "q_cat_u1_l2_1",
+          "type": "food_judge",
+          "itemNameJa": "長ねぎ・玉ねぎ（加熱済みも含む）",
+          "promptJa": "猫ちゃんにあげていい？",
+          "correctLevel": "danger",
+          "explanationJa": "ねぎ類に含まれる成分は加熱しても消えず、猫の赤血球を傷つける恐れがあります。お味噌汁やスープの汁もNGです。",
+          "unlockGuideId": "guide_onion",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l2_2",
+          "type": "food_judge",
+          "itemNameJa": "チョコレート・ココア",
+          "promptJa": "猫ちゃんにあげていい？",
+          "correctLevel": "danger",
+          "explanationJa": "カカオに含まれるテオブロミンなどは猫が分解しにくく、少量でも中毒の原因になります。お菓子は出しっぱなしにしない習慣が大切です。",
+          "unlockGuideId": "guide_chocolate",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l2_3",
+          "type": "scenario_choice",
+          "promptJa": "「猫に牛乳」ってイラストでよく見るけど、人間用の牛乳をあげてもいい？",
+          "options": [
+            { "id": "a", "textJa": "栄養たっぷりなので毎日あげると喜ぶ", "isCorrect": false },
+            { "id": "b", "textJa": "乳糖をうまく消化できずお腹を壊しやすいため、猫用ミルクを選ぶ", "isCorrect": true }
+          ],
+          "explanationJa": "多くの成猫は牛乳に含まれる「乳糖」を分解する酵素が少なく、下痢をしやすいです。ミルクをあげたいときはペット用の乳糖調整済みミルクを選びましょう。",
+          "unlockGuideId": "guide_milk",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l2_4",
+          "type": "food_judge",
+          "itemNameJa": "味付けなしの茹でた鶏ささみ（少量）",
+          "promptJa": "おやつとして少しあげるなら？",
+          "correctLevel": "caution",
+          "explanationJa": "塩分や香辛料を使わず、しっかり中まで加熱して冷ました少量なら一般的におやつとして与えられます。主食は総合栄養食を基本にしましょう。",
+          "unlockGuideId": "guide_chicken",
+          "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l2_5",
+          "type": "scenario_choice",
+          "promptJa": "猫ちゃんのお魚好きに合わせて、人間用の煮干し（塩分あり）を毎日たっぷりあげてもいい？",
+          "options": [
+            { "id": "a", "textJa": "カルシウム満点なのでたくさんあげてOK", "isCorrect": false },
+            { "id": "b", "textJa": "塩分やミネラル過多になりやすいため、ペット用を少量にとどめる", "isCorrect": true }
+          ],
+          "explanationJa": "人間用の煮干しやかつお節は塩分やマグネシウムが多く、猫の腎臓や泌尿器に負担がかかることがあります。ペット用を少量のごほうびにしましょう。",
+          "unlockGuideId": "guide_niboshi",
+          "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン",
+          "showEmergencyNotice": false
+        }
+      ]
+    },
+    {
+      "lessonId": "cat_u1_l3",
+      "order": 3,
+      "titleJa": "ひも・誤飲と脱走防止",
+      "icon": "home",
+      "questions": [
+        {
+          "id": "q_cat_u1_l3_1",
+          "type": "scenario_choice",
+          "promptJa": "ひも付きのおもちゃで遊んだあと、出しっぱなしにしても大丈夫？",
+          "options": [
+            { "id": "a", "textJa": "ひとりで遊べて退屈しないので置いておく", "isCorrect": false },
+            { "id": "b", "textJa": "誤飲しやすいので、遊び終わったら必ず扉の中にしまう", "isCorrect": true }
+          ],
+          "explanationJa": "猫の舌には後ろ向きのトゲがあり、ひも・輪ゴム・毛糸は一度口に入ると吐き出しにくく飲み込んでしまいがちです。遊んだ後は必ず片付けましょう。",
+          "unlockGuideId": "guide_cat_string",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l3_2",
+          "type": "scenario_choice",
+          "promptJa": "もし猫ちゃんのお尻や口から「ひも」が少し出ていたら、どうするのが正しい？",
+          "options": [
+            { "id": "a", "textJa": "引っ張って優しく抜いてあげる", "isCorrect": false },
+            { "id": "b", "textJa": "絶対に引っ張らず、すぐ動物病院へ相談する", "isCorrect": true }
+          ],
+          "explanationJa": "体内でひもが腸に絡まっている場合、無理に引っ張ると腸を傷つける大変危険な状態になります。絶対に引っ張らず動物病院へ連絡しましょう。",
+          "unlockGuideId": "guide_cat_string",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l3_3",
+          "type": "scenario_choice",
+          "promptJa": "夏に網戸にして換気したいとき、猫の脱走対策として安心なのは？",
+          "options": [
+            { "id": "a", "textJa": "網戸が閉まっていれば猫は開けられないので安心", "isCorrect": false },
+            { "id": "b", "textJa": "猫は網戸を開けたり破ったりするため、網戸ロックや脱走防止柵を使う", "isCorrect": true }
+          ],
+          "explanationJa": "猫は前足で器用に網戸を開けたり、体重をかけて外してしまうことがあります。完全室内飼育では網戸ロックや玄関の二重扉対策がとても効果的です。",
+          "unlockGuideId": "guide_cat_escape",
+          "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l3_4",
+          "type": "body_match",
+          "promptJa": "次のうち、猫が「誤飲しやすいので特に片付けるべきもの」の組み合わせは？",
+          "options": [
+            { "id": "a", "textJa": "輪ゴム・ヘアゴム・ビニール袋の切れ端", "isCorrect": true },
+            { "id": "b", "textJa": "大きくて重い陶器のお水ボウル", "isCorrect": false },
+            { "id": "c", "textJa": "しっかり固定されたキャットタワー", "isCorrect": false }
+          ],
+          "explanationJa": "輪ゴム・ヘアゴム・ビニール・ジョイントマットの破片は猫の誤飲トラブルの定番です。床に小さなものを置かない習慣が安全を守ります。",
+          "unlockGuideId": "guide_cat_string",
+          "sourceRef": "公開獣医学資料をもとに作成",
+          "showEmergencyNotice": true
+        },
+        {
+          "id": "q_cat_u1_l3_5",
+          "type": "step_order",
+          "promptJa": "宅配便が来て玄関を開けるとき、脱走を防ぐ安心ステップは？",
+          "steps": [
+            { "id": "s1", "textJa": "猫が玄関近くにいないか確認する（または別室のドアを閉める）" },
+            { "id": "s2", "textJa": "脱走防止ゲートやドアを閉めた状態で玄関を開ける" },
+            { "id": "s3", "textJa": "玄関が完全に閉まってから部屋へ戻す" }
+          ],
+          "correctOrder": ["s1", "s2", "s3"],
+          "explanationJa": "一瞬の隙に玄関から飛び出してしまうケースはとても多いです。「確認 → 仕切り → 開閉」をルーティンにすると安心です。",
+          "unlockGuideId": "guide_cat_escape",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        }
+      ]
+    },
+    {
+      "lessonId": "cat_u1_l4",
+      "order": 4,
+      "titleJa": "安心トイレとお部屋づくり",
+      "icon": "sparkle",
+      "questions": [
+        {
+          "id": "q_cat_u1_l4_1",
+          "type": "scenario_choice",
+          "promptJa": "猫を1匹お迎えするとき、理想的とされるトイレの個数は？",
+          "options": [
+            { "id": "a", "textJa": "1匹なら必ず1個だけで十分", "isCorrect": false },
+            { "id": "b", "textJa": "「猫の頭数＋1個」（1匹なら2個）が理想とされる", "isCorrect": true }
+          ],
+          "explanationJa": "きれい好きな猫は「おしっことうんちで使い分けたい」「汚れたトイレは避けたい」ことがあります。可能なら頭数＋1個を用意するとストレスが減ります。",
+          "unlockGuideId": "guide_cat_toilet",
+          "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l4_2",
+          "type": "scenario_choice",
+          "promptJa": "猫のトイレとごはん・お水のお皿は、どこに置くのがいい？",
+          "options": [
+            { "id": "a", "textJa": "お世話しやすいので隣り合わせに置く", "isCorrect": false },
+            { "id": "b", "textJa": "できるだけ離れた場所に置く", "isCorrect": true }
+          ],
+          "explanationJa": "猫は排泄場所の近くで食事をするのを嫌います。トイレと食事スペースは離し、静かで落ち着ける場所にトイレを置きましょう。",
+          "unlockGuideId": "guide_cat_toilet",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l4_3",
+          "type": "scenario_choice",
+          "promptJa": "お迎え初日、猫ちゃんがソファの下やキャリーから出てこない！どうする？",
+          "options": [
+            { "id": "a", "textJa": "早く慣れるように抱っこして引っ張り出す", "isCorrect": false },
+            { "id": "b", "textJa": "無理に出さず、ごはん・水・トイレを近くに置いて静かに見守る", "isCorrect": true }
+          ],
+          "explanationJa": "環境の変化は猫にとって大きなドキドキです。自分から「安全だ」と思えるまで静かに見守ってあげるのが、信頼関係への一番の近道です。",
+          "unlockGuideId": "guide_cat_firstday",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l4_4",
+          "type": "body_match",
+          "promptJa": "完全室内飼育の猫がのびのび暮らすために、お部屋にあると嬉しい工夫は？",
+          "options": [
+            { "id": "a", "textJa": "上下運動できる高い場所と、隠れられる安心スペース", "isCorrect": true },
+            { "id": "b", "textJa": "24時間ずっと大音量のテレビ", "isCorrect": false },
+            { "id": "c", "textJa": "強い香りのルームフレグランス", "isCorrect": false }
+          ],
+          "explanationJa": "猫は広さだけでなく「高さ（立体的空間）」と「落ち着いて隠れられる場所」があると満足度がぐっと上がります。",
+          "unlockGuideId": "guide_cat_firstday",
+          "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドライン",
+          "showEmergencyNotice": false
+        },
+        {
+          "id": "q_cat_u1_l4_5",
+          "type": "scenario_choice",
+          "promptJa": "爪とぎをソファでしてほしくないとき、一番効果的な予防法は？",
+          "options": [
+            { "id": "a", "textJa": "爪とぎ自体を禁止して大きな声で叱る", "isCorrect": false },
+            { "id": "b", "textJa": "お気に入りの素材の爪とぎを複数置き、できたら優しく褒める", "isCorrect": true }
+          ],
+          "explanationJa": "爪とぎは猫の大切な本能（ストレス発散やお手入れ）です。段ボールや麻など好みの爪とぎを通り道や寝起き場所に置くと自然に誘導できます。",
+          "unlockGuideId": "guide_cat_firstday",
+          "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+          "showEmergencyNotice": false
+        }
+      ]
+    }
+  ]
+}

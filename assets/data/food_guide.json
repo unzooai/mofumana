@@ -1,0 +1,155 @@
+{
+  "emergencyDisclaimerJa": "※本図鑑は一般的な飼育知識の参考情報です。実際に誤食や体調不良が起きた場合は、自宅で無理に吐かせたりせず、すぐにかかりつけの動物病院へご連絡ください。",
+  "items": [
+    {
+      "id": "food_onion",
+      "nameJa": "玉ねぎ・長ねぎ・にんにく",
+      "category": "野菜",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "加熱しても煮汁でもNG。赤血球に悪影響を与える恐れがあります。",
+      "detailJa": "すき焼きの煮汁、ハンバーグ、味噌汁、カレーなど「具が見えない料理」にも成分が溶け出しています。犬・猫ともに厳禁です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_chocolate",
+      "nameJa": "チョコレート・ココア",
+      "category": "お菓子",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "カカオ成分（テオブロミン等）が中毒の原因になります。",
+      "detailJa": "特に高カカオ・ビターチョコは少量でも非常に危険です。テーブルやカバンに放置しないようにしましょう。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_grape",
+      "nameJa": "ぶどう・レーズン",
+      "category": "果物",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "腎臓に重い負担をかける恐れがあり、皮なし・乾燥でもNGです。",
+      "detailJa": "特に犬では急性腎障害の報告が多く、レーズンパンやお菓子に含まれる少量でも避けるのが原則です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_xylitol",
+      "nameJa": "キシリトール（ガム・飴）",
+      "category": "お菓子",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "犬では急激な低血糖などを起こす大変危険な甘味料です。",
+      "detailJa": "シュガーレスガムやタブレット、歯磨き粉などに含まれます。誤食事故が非常に多いため必ずフタ付きで保管しましょう。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_lily",
+      "nameJa": "ユリ科の植物（花・葉・花粉・水）",
+      "category": "植物",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "特に猫にとって極めて危険。お部屋に飾らないのが安心です。",
+      "detailJa": "花瓶の水を舐めたり、毛についた花粉をグルーミングしただけでも腎臓に重大な影響が出る恐れがあります。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_cooked_bone",
+      "nameJa": "加熱した鶏の骨",
+      "category": "肉・魚",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "縦に鋭く割れやすく、喉や消化管を傷つける危険があります。",
+      "detailJa": "フライドチキンや手羽先の骨はゴミ箱から漁ってしまう事故が多いため、フタ付きゴミ箱が安心です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_coffee",
+      "nameJa": "コーヒー・紅茶・緑茶",
+      "category": "飲み物",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "カフェインは犬猫にとって中毒の原因になります。",
+      "detailJa": "マグカップの飲み残しを舐めないよう注意しましょう。飲み物は新鮮なお水が基本です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_alcohol",
+      "nameJa": "アルコール類・洋酒入りお菓子",
+      "category": "飲み物",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "犬猫はアルコールを分解できず、ごく少量でも大変危険です。",
+      "detailJa": "お酒だけでなく、ラムレーズンなど洋酒を使ったスイーツも絶対に与えないでください。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_milk",
+      "nameJa": "人間用の牛乳",
+      "category": "乳製品",
+      "catLevel": "caution",
+      "dogLevel": "caution",
+      "summaryJa": "乳糖をうまく消化できず下痢をしやすいです。",
+      "detailJa": "ミルクをあげたい場合は、乳糖を調整したペット専用ミルクを選びましょう。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_chicken",
+      "nameJa": "茹でた鶏ささみ（味付けなし）",
+      "category": "肉・魚",
+      "catLevel": "safe",
+      "dogLevel": "safe",
+      "summaryJa": "中まで加熱し冷ました少量なら、一般的に人気のごほうびです。",
+      "detailJa": "塩分や香辛料は使わず、細かくほぐして与えましょう。主食は総合栄養食を基本にしてください。",
+      "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン"
+    },
+    {
+      "id": "food_apple",
+      "nameJa": "りんご（種・芯を除く）",
+      "category": "果物",
+      "catLevel": "caution",
+      "dogLevel": "safe",
+      "summaryJa": "種と芯を取り除いた果肉を少量・小さく切ってならOK。",
+      "detailJa": "種や芯は避け、喉に詰まらせないサイズにカットしましょう。猫は甘みを感じにくく無理にあげる必要はありません。",
+      "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン"
+    },
+    {
+      "id": "food_pumpkin",
+      "nameJa": "かぼちゃ（加熱・皮と種を除く）",
+      "category": "野菜",
+      "catLevel": "caution",
+      "dogLevel": "safe",
+      "summaryJa": "柔らかく加熱して冷ました少量ならおやつに使いやすい食材です。",
+      "detailJa": "食物繊維が豊富ですが、あげすぎるとお腹がゆるくなることがあります。味付けなしで少量にしましょう。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_niboshi",
+      "nameJa": "人間用の煮干し・かつお節",
+      "category": "肉・魚",
+      "catLevel": "caution",
+      "dogLevel": "caution",
+      "summaryJa": "塩分やミネラルが多く、毎日あげるのは避けましょう。",
+      "detailJa": "どうしても与えたい場合は、減塩・ペット用として作られた製品をほんの少量にとどめましょう。",
+      "sourceRef": "環境省 飼い主のためのペットフード・ガイドライン"
+    },
+    {
+      "id": "food_avocado",
+      "nameJa": "アボカド",
+      "category": "果物",
+      "catLevel": "danger",
+      "dogLevel": "danger",
+      "summaryJa": "ペルシンという成分や大きな種の誤飲リスクがありNGです。",
+      "detailJa": "果肉・皮・種すべて避けるのが安全です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    },
+    {
+      "id": "food_catgrass",
+      "nameJa": "猫草（えん麦などの若葉）",
+      "category": "植物",
+      "catLevel": "safe",
+      "dogLevel": "caution",
+      "summaryJa": "猫が安全に噛める植物としてペットショップ等で販売されています。",
+      "detailJa": "すべての猫が好むわけではありませんが、観葉植物の代わりに置くなら安全な選択肢です。",
+      "sourceRef": "公開獣医学資料をもとに作成"
+    }
+  ]
+}
