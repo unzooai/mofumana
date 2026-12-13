@@ -27,3 +27,9 @@ export const RADIUS = {
   lg: 24,
   pill: 999,
 };
+
+export const FONTS = {
+  medium: 'ZenMaruGothic_500Medium',
+  bold: 'ZenMaruGothic_700Bold',
+  black: 'ZenMaruGothic_900Black',
+};

@@ -17,6 +17,12 @@ export const PET_IMAGES: Record<Species, Record<PetMood, ImageSourcePropType>> =
   },
 };
 
+export const ROOM_ASSETS = {
+  bg: require('../../assets/images/room/room_bg.png'),
+  bedCat: require('../../assets/images/room/bed_cat.png'),
+  bedDog: require('../../assets/images/room/bed_dog.png'),
+};
+
 export const DEFAULT_PET_NAMES: Record<Species, string[]> = {
   cat: ['きなこ', 'もち', 'むぎ'],
   dog: ['こたろう', 'まる', 'はな'],

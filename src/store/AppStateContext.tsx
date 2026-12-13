@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Species, UserProgress } from '../types';
+import { setSoundEnabled } from '../utils/feedback';
 
 const STORAGE_KEY = 'mofumana_progress_v1';
 
@@ -21,6 +22,7 @@ const INITIAL_PROGRESS: UserProgress = {
   completedLessons: [],
   unlockedItems: [],
   isFullUnlocked: false,
+  soundEnabled: true,
 };
 
 interface AppStateContextValue {
@@ -37,6 +39,7 @@ interface AppStateContextValue {
   ) => void;
   feedPet: () => boolean;
   petCuddle: () => void;
+  toggleSound: () => void;
   exportProgressJson: () => string;
   importProgressJson: (raw: string) => { ok: boolean; error?: string };
   toggleFullUnlockDemo: () => void;
@@ -150,6 +153,12 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     });
   };
 
+  const toggleSound = () => {
+    const next = !(progress.soundEnabled ?? true);
+    setSoundEnabled(next);
+    persist({ ...progress, soundEnabled: next });
+  };
+
   const exportProgressJson = (): string => {
     return JSON.stringify(
       {
@@ -213,6 +222,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         recordLessonComplete,
         feedPet,
         petCuddle,
+        toggleSound,
         exportProgressJson,
         importProgressJson,
         toggleFullUnlockDemo,

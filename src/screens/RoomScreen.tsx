@@ -2,16 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Image,
+  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { getLifecycleStage, PET_IMAGES } from '../data/curriculum';
+import { getLifecycleStage, PET_IMAGES, ROOM_ASSETS } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
-import { COLORS, RADIUS } from '../theme';
+import { COLORS, FONTS, RADIUS } from '../theme';
 import { PetMood } from '../types';
+import { playSound, triggerHaptic } from '../utils/feedback';
 
 interface Props {
   onGoLearn: () => void;
@@ -30,6 +32,13 @@ const CUDDLE_MESSAGES = {
   ],
 };
 
+interface Particle {
+  id: number;
+  emoji: string;
+  x: number;
+  anim: Animated.Value;
+}
+
 export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
   const { progress, setActiveSpecies, feedPet, petCuddle } = useAppState();
   const species = progress.activeSpecies;
@@ -37,7 +46,12 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
   const affection = progress.affection[species];
   const stage = getLifecycleStage(affection);
 
+  const hasCatBed = progress.unlockedItems.includes('item_cat_bed_01');
+  const hasDogBed = progress.unlockedItems.includes('item_dog_bed_01');
+  const showBed = species === 'cat' ? hasCatBed : hasDogBed;
+
   const [mood, setMood] = useState<PetMood>('idle');
+  const [particles, setParticles] = useState<Particle[]>([]);
   const [speech, setSpeech] = useState(
     species === 'cat'
       ? `おかえり！${petName}だよ。今日も少しだけ学ぼうにゃ♪`
@@ -46,6 +60,7 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
 
   const breatheAnim = useRef(new Animated.Value(0)).current;
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const particleId = useRef(0);
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -67,6 +82,26 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
     );
   }, [species, progress.petNames.cat, progress.petNames.dog]);
 
+  const spawnParticles = (emojis: string[]) => {
+    const created: Particle[] = emojis.map((emoji, idx) => ({
+      id: ++particleId.current,
+      emoji,
+      x: (idx - 1) * 44 + (Math.random() * 18 - 9),
+      anim: new Animated.Value(0),
+    }));
+    setParticles((prev) => [...prev, ...created]);
+
+    created.forEach((p) => {
+      Animated.timing(p.anim, {
+        toValue: 1,
+        duration: 950,
+        useNativeDriver: true,
+      }).start(() => {
+        setParticles((prev) => prev.filter((item) => item.id !== p.id));
+      });
+    });
+  };
+
   const showTempMood = (nextMood: PetMood, msg: string) => {
     if (moodTimer.current) clearTimeout(moodTimer.current);
     setMood(nextMood);
@@ -76,6 +111,9 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
 
   const handleCuddle = () => {
     petCuddle();
+    playSound('cuddle');
+    triggerHaptic('light');
+    spawnParticles(['💛', '✨', '🐾']);
     const list = CUDDLE_MESSAGES[species];
     const msg = list[Math.floor(Math.random() * list.length)];
     showTempMood('happy', msg);
@@ -84,6 +122,9 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
   const handleFeed = () => {
     const ok = feedPet();
     if (ok) {
+      playSound('eat');
+      triggerHaptic('success');
+      spawnParticles(['🍪', '✨', '💛']);
       showTempMood(
         'happy',
         species === 'cat'
@@ -91,6 +132,8 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
           : 'もぐもぐ…最高においしいよ！なかよし度 +6 ✨'
       );
     } else {
+      playSound('gentle');
+      triggerHaptic('gentle');
       showTempMood(
         'curious',
         'おやつがなくなっちゃった！レッスンを1つクリアしてもらおう♪'
@@ -108,7 +151,10 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
       <View style={styles.topRow}>
         <View style={styles.speciesToggle}>
           <Pressable
-            onPress={() => setActiveSpecies('cat')}
+            onPress={() => {
+              triggerHaptic('light');
+              setActiveSpecies('cat');
+            }}
             style={[styles.toggleBtn, species === 'cat' && styles.toggleBtnActive]}
           >
             <Text style={[styles.toggleText, species === 'cat' && styles.toggleTextActive]}>
@@ -116,7 +162,10 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
             </Text>
           </Pressable>
           <Pressable
-            onPress={() => setActiveSpecies('dog')}
+            onPress={() => {
+              triggerHaptic('light');
+              setActiveSpecies('dog');
+            }}
             style={[styles.toggleBtn, species === 'dog' && styles.toggleBtnActive]}
           >
             <Text style={[styles.toggleText, species === 'dog' && styles.toggleTextActive]}>
@@ -135,57 +184,119 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
         </View>
       </View>
 
-      {/* Pet Room Stage */}
-      <View style={styles.roomCard}>
-        <View style={styles.bubble}>
-          <Text style={styles.bubbleText}>{speech}</Text>
-        </View>
-
-        <Pressable onPress={handleCuddle} style={styles.petTapArea}>
-          <Animated.View style={{ transform: [{ translateY: breatheAnim }] }}>
-            <Image
-              source={PET_IMAGES[species][mood]}
-              style={styles.petImage}
-              resizeMode="contain"
-            />
-          </Animated.View>
-          <Text style={styles.tapHint}>タップしてなでる</Text>
-        </Pressable>
-
-        <View style={styles.nameRow}>
-          <Text style={styles.petName}>{petName}</Text>
-          <View style={styles.stageBadge}>
-            <Text style={styles.stageText}>
-              {stage.badgeEmoji} なかよし度 {affection}
-            </Text>
+      {/* Cozy Picture-Book Room Stage */}
+      <View style={styles.roomFrame}>
+        <ImageBackground
+          source={ROOM_ASSETS.bg}
+          style={styles.roomBg}
+          imageStyle={styles.roomBgImage}
+          resizeMode="cover"
+        >
+          <View style={styles.bubble}>
+            <Text style={styles.bubbleText}>{speech}</Text>
           </View>
-        </View>
-        <Text style={styles.stageDesc}>{stage.labelJa}</Text>
 
-        {/* Action buttons */}
-        <View style={styles.actionRow}>
-          <Pressable
-            onPress={handleFeed}
-            style={({ pressed }) => [styles.actionBtn, pressed && styles.pressed]}
-          >
-            <Text style={styles.actionBtnText}>🍪 おやつをあげる ({progress.treats})</Text>
+          <Pressable onPress={handleCuddle} style={styles.stageArea}>
+            {/* Real Unlocked Pet Bed rendered on the wooden floor */}
+            {showBed && (
+              <Image
+                source={species === 'cat' ? ROOM_ASSETS.bedCat : ROOM_ASSETS.bedDog}
+                style={styles.bedImage}
+                resizeMode="contain"
+              />
+            )}
+
+            {/* Soft ground shadow */}
+            <View style={styles.floorShadow} />
+
+            {/* Transparent Pet Character */}
+            <Animated.View style={{ transform: [{ translateY: breatheAnim }] }}>
+              <Image
+                source={PET_IMAGES[species][mood]}
+                style={styles.petImage}
+                resizeMode="contain"
+              />
+            </Animated.View>
+
+            {/* Floating Heart / Snack Particles */}
+            {particles.map((p) => (
+              <Animated.Text
+                key={p.id}
+                pointerEvents="none"
+                style={[
+                  styles.particle,
+                  {
+                    opacity: p.anim.interpolate({
+                      inputRange: [0, 0.2, 1],
+                      outputRange: [0, 1, 0],
+                    }),
+                    transform: [
+                      { translateX: p.x },
+                      {
+                        translateY: p.anim.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [10, -90],
+                        }),
+                      },
+                      {
+                        scale: p.anim.interpolate({
+                          inputRange: [0, 0.5, 1],
+                          outputRange: [0.7, 1.25, 0.9],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+              >
+                {p.emoji}
+              </Animated.Text>
+            ))}
+
+            <View style={styles.tapPill}>
+              <Text style={styles.tapHint}>タップしてなでる 💛</Text>
+            </View>
           </Pressable>
-          <Pressable
-            onPress={handleCuddle}
-            style={({ pressed }) => [
-              styles.actionBtn,
-              styles.actionBtnSoft,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text style={styles.actionBtnSoftText}>💛 なでなで</Text>
-          </Pressable>
+        </ImageBackground>
+
+        {/* Info & Actions Footer */}
+        <View style={styles.roomFooter}>
+          <View style={styles.nameRow}>
+            <Text style={styles.petName}>{petName}</Text>
+            <View style={styles.stageBadge}>
+              <Text style={styles.stageText}>
+                {stage.badgeEmoji} なかよし度 {affection}
+              </Text>
+            </View>
+          </View>
+          <Text style={styles.stageDesc}>{stage.labelJa}</Text>
+
+          <View style={styles.actionRow}>
+            <Pressable
+              onPress={handleFeed}
+              style={({ pressed }) => [styles.actionBtn, pressed && styles.pressed]}
+            >
+              <Text style={styles.actionBtnText}>🍪 おやつをあげる ({progress.treats})</Text>
+            </Pressable>
+            <Pressable
+              onPress={handleCuddle}
+              style={({ pressed }) => [
+                styles.actionBtn,
+                styles.actionBtnSoft,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={styles.actionBtnSoftText}>💛 なでなで</Text>
+            </Pressable>
+          </View>
         </View>
       </View>
 
       {/* Main CTA to Learn */}
       <Pressable
-        onPress={onGoLearn}
+        onPress={() => {
+          triggerHaptic('light');
+          onGoLearn();
+        }}
         style={({ pressed }) => [styles.learnCta, pressed && styles.pressed]}
       >
         <View>
@@ -200,17 +311,19 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
       {/* Unlocked Room Decor */}
       <View style={styles.decorCard}>
         <Text style={styles.sectionTitle}>🏡 お部屋のアイテム</Text>
-        {progress.unlockedItems.length === 0 ? (
+        {!showBed ? (
           <Text style={styles.emptyDecor}>
-            Unit 1 をクリアすると「{species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'}」が届くよ！
+            Unit 1 をクリアすると「
+            {species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'}
+            」がお部屋に届くよ！
           </Text>
         ) : (
           <View style={styles.decorChips}>
-            {progress.unlockedItems.map((id) => (
-              <View key={id} style={styles.decorChip}>
-                <Text style={styles.decorChipText}>🛏️ お迎えベッド解放済み</Text>
-              </View>
-            ))}
+            <View style={styles.decorChip}>
+              <Text style={styles.decorChipText}>
+                🛏️ {species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'} 設置中 ✨
+              </Text>
+            </View>
           </View>
         )}
       </View>
@@ -220,12 +333,12 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
-  content: { padding: 18, paddingBottom: 30 },
+  content: { padding: 16, paddingBottom: 30 },
   topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 12,
   },
   speciesToggle: {
     flexDirection: 'row',
@@ -239,7 +352,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
   },
   toggleBtnActive: { backgroundColor: COLORS.white },
-  toggleText: { fontSize: 13, fontWeight: '700', color: COLORS.inkSoft },
+  toggleText: { fontSize: 13, fontFamily: FONTS.bold, color: COLORS.inkSoft },
   toggleTextActive: { color: COLORS.ink },
   statsRow: { flexDirection: 'row', gap: 8 },
   statPill: {
@@ -248,51 +361,96 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: RADIUS.pill,
   },
-  statText: { fontSize: 13, fontWeight: '800', color: COLORS.ink },
-  roomCard: {
-    backgroundColor: COLORS.bg,
+  statText: { fontSize: 13, fontFamily: FONTS.black, color: COLORS.ink },
+  roomFrame: {
+    backgroundColor: COLORS.white,
     borderRadius: RADIUS.lg,
     borderWidth: 2,
     borderColor: COLORS.border,
-    padding: 18,
+    overflow: 'hidden',
+    marginBottom: 14,
+  },
+  roomBg: {
+    padding: 14,
+    paddingBottom: 12,
     alignItems: 'center',
-    marginBottom: 16,
+    minHeight: 280,
+    justifyContent: 'space-between',
+  },
+  roomBgImage: {
+    borderTopLeftRadius: RADIUS.lg - 2,
+    borderTopRightRadius: RADIUS.lg - 2,
   },
   bubble: {
-    backgroundColor: COLORS.white,
+    backgroundColor: 'rgba(255,255,255,0.94)',
     borderRadius: RADIUS.md,
     borderWidth: 1.5,
     borderColor: COLORS.border,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
     width: '100%',
-    marginBottom: 10,
   },
   bubbleText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.bold,
     color: COLORS.ink,
     textAlign: 'center',
     lineHeight: 20,
   },
-  petTapArea: { alignItems: 'center', marginVertical: 4 },
-  petImage: { width: 210, height: 210 },
-  tapHint: { fontSize: 11, color: COLORS.inkMuted, marginTop: -4 },
+  stageArea: {
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    width: '100%',
+    height: 218,
+    position: 'relative',
+  },
+  bedImage: {
+    position: 'absolute',
+    right: 6,
+    bottom: 16,
+    width: 108,
+    height: 108,
+  },
+  floorShadow: {
+    position: 'absolute',
+    bottom: 24,
+    width: 132,
+    height: 20,
+    borderRadius: 66,
+    backgroundColor: 'rgba(78, 52, 46, 0.16)',
+  },
+  petImage: { width: 196, height: 196, marginBottom: 4 },
+  particle: {
+    position: 'absolute',
+    top: 76,
+    fontSize: 22,
+  },
+  tapPill: {
+    backgroundColor: 'rgba(255,251,242,0.88)',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: RADIUS.pill,
+  },
+  tapHint: { fontSize: 10, fontFamily: FONTS.bold, color: COLORS.inkSoft },
+  roomFooter: {
+    padding: 14,
+    alignItems: 'center',
+    backgroundColor: COLORS.white,
+  },
   nameRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    marginTop: 10,
   },
-  petName: { fontSize: 22, fontWeight: '800', color: COLORS.ink },
+  petName: { fontSize: 22, fontFamily: FONTS.black, color: COLORS.ink },
   stageBadge: {
     backgroundColor: COLORS.honeyLight,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: RADIUS.pill,
   },
-  stageText: { fontSize: 12, fontWeight: '800', color: COLORS.ink },
-  stageDesc: { fontSize: 12, color: COLORS.inkSoft, marginTop: 4, marginBottom: 14 },
+  stageText: { fontSize: 12, fontFamily: FONTS.black, color: COLORS.ink },
+  stageDesc: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginTop: 4, marginBottom: 12 },
   actionRow: { flexDirection: 'row', gap: 10, width: '100%' },
   actionBtn: {
     flex: 1.3,
@@ -301,12 +459,12 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     alignItems: 'center',
   },
-  actionBtnText: { color: COLORS.white, fontSize: 13, fontWeight: '800' },
+  actionBtnText: { color: COLORS.white, fontSize: 13, fontFamily: FONTS.black },
   actionBtnSoft: {
     flex: 1,
     backgroundColor: COLORS.cardSoft,
   },
-  actionBtnSoftText: { color: COLORS.ink, fontSize: 13, fontWeight: '800' },
+  actionBtnSoftText: { color: COLORS.ink, fontSize: 13, fontFamily: FONTS.black },
   learnCta: {
     backgroundColor: COLORS.ink,
     borderRadius: RADIUS.lg,
@@ -316,9 +474,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 14,
   },
-  learnCtaTitle: { color: COLORS.white, fontSize: 16, fontWeight: '800' },
-  learnCtaSub: { color: '#EADBD0', fontSize: 12, marginTop: 4 },
-  learnCtaArrow: { color: COLORS.honey, fontSize: 22, fontWeight: '800' },
+  learnCtaTitle: { color: COLORS.white, fontSize: 16, fontFamily: FONTS.black },
+  learnCtaSub: { color: '#EADBD0', fontSize: 12, fontFamily: FONTS.medium, marginTop: 4 },
+  learnCtaArrow: { color: COLORS.honey, fontSize: 22, fontFamily: FONTS.black },
   decorCard: {
     backgroundColor: COLORS.white,
     borderRadius: RADIUS.md,
@@ -326,8 +484,8 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     padding: 16,
   },
-  sectionTitle: { fontSize: 14, fontWeight: '800', color: COLORS.ink, marginBottom: 8 },
-  emptyDecor: { fontSize: 12, color: COLORS.inkSoft, lineHeight: 19 },
+  sectionTitle: { fontSize: 14, fontFamily: FONTS.black, color: COLORS.ink, marginBottom: 8 },
+  emptyDecor: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, lineHeight: 19 },
   decorChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   decorChip: {
     backgroundColor: COLORS.safeBg,
@@ -335,6 +493,6 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: RADIUS.pill,
   },
-  decorChipText: { fontSize: 12, fontWeight: '700', color: COLORS.safe },
+  decorChipText: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.safe },
   pressed: { opacity: 0.86, transform: [{ scale: 0.98 }] },
 });

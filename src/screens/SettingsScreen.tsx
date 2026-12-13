@@ -17,10 +17,12 @@ export const SettingsScreen: React.FC = () => {
   const {
     progress,
     renamePet,
+    toggleSound,
     exportProgressJson,
     importProgressJson,
     resetProgress,
   } = useAppState();
+  const isSoundOn = progress.soundEnabled ?? true;
 
   const [catName, setCatName] = useState(progress.petNames.cat);
   const [dogName, setDogName] = useState(progress.petNames.dog);
@@ -122,6 +124,22 @@ export const SettingsScreen: React.FC = () => {
         />
         <Pressable onPress={handleSaveNames} style={styles.primaryBtn}>
           <Text style={styles.primaryBtnText}>おなまえを保存する</Text>
+        </Pressable>
+      </View>
+
+      {/* Sound Toggle */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>🔔 効果音（SE）</Text>
+        <Text style={styles.cardDesc}>
+          なでなで・クイズ正解・おやつタイムのやさしいマリンバ効果音を切り替えられます。
+        </Text>
+        <Pressable
+          onPress={toggleSound}
+          style={isSoundOn ? styles.primaryBtn : styles.secondaryBtn}
+        >
+          <Text style={isSoundOn ? styles.primaryBtnText : styles.secondaryBtnText}>
+            {isSoundOn ? '🔊 効果音：ON（タップでOFF）' : '🔇 効果音：OFF（タップでON）'}
+          </Text>
         </Pressable>
       </View>
 

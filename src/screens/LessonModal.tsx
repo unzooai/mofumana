@@ -2,16 +2,19 @@ import React, { useMemo, useState } from 'react';
 import {
   Image,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { FOOD_GUIDE, PET_IMAGES } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
-import { COLORS, RADIUS } from '../theme';
-import { Lesson, PetMood, SafetyLevel } from '../types';
+import { COLORS, FONTS, RADIUS } from '../theme';
+import { Lesson, PetMood, Question, SafetyLevel } from '../types';
+import { playSound, triggerHaptic } from '../utils/feedback';
 
 interface Props {
   lesson: Lesson | null;
@@ -22,21 +25,27 @@ interface Props {
 export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) => {
   const { progress, recordLessonComplete } = useAppState();
   const species = progress.activeSpecies;
+  const petName = progress.petNames[species];
 
   const [index, setIndex] = useState(0);
+  const [reviewQueue, setReviewQueue] = useState<Question[]>([]);
+  const [inReviewPhase, setInReviewPhase] = useState(false);
+  const [reviewIndex, setReviewIndex] = useState(0);
+
   const [answered, setAnswered] = useState<null | { isCorrect: boolean }>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [selectedOrder, setSelectedOrder] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
 
-  const question = lesson?.questions[index];
+  const question: Question | undefined = inReviewPhase
+    ? reviewQueue[reviewIndex]
+    : lesson?.questions[index];
 
-  // Shuffle step_order options deterministically per question
   const displaySteps = useMemo(() => {
     if (!question?.steps) return [];
     return [...question.steps].reverse();
-  }, [question?.id]);
+  }, [question?.id, inReviewPhase]);
 
   if (!lesson || !question) return null;
 
@@ -49,12 +58,23 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
   const submitAnswer = (isCorrect: boolean) => {
     if (answered) return;
     setAnswered({ isCorrect });
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setWrongCount((c) => c + 1);
+    if (isCorrect) {
+      playSound('correct');
+      triggerHaptic('success');
+      if (!inReviewPhase) setCorrectCount((c) => c + 1);
+    } else {
+      playSound('gentle');
+      triggerHaptic('gentle');
+      if (!inReviewPhase) {
+        setWrongCount((c) => c + 1);
+        setReviewQueue((q) => (q.some((item) => item.id === question.id) ? q : [...q, question]));
+      }
+    }
   };
 
   const handleToggleStep = (stepId: string) => {
     if (answered) return;
+    triggerHaptic('light');
     const next = selectedOrder.includes(stepId)
       ? selectedOrder.filter((id) => id !== stepId)
       : [...selectedOrder, stepId];
@@ -67,18 +87,37 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
   };
 
   const handleNext = () => {
-    if (index + 1 < lesson.questions.length) {
-      setIndex((i) => i + 1);
-      setAnswered(null);
-      setSelectedOrder([]);
+    setAnswered(null);
+    setSelectedOrder([]);
+
+    if (!inReviewPhase) {
+      if (index + 1 < lesson.questions.length) {
+        setIndex((i) => i + 1);
+        return;
+      }
+      if (reviewQueue.length > 0) {
+        setInReviewPhase(true);
+        setReviewIndex(0);
+        return;
+      }
     } else {
-      recordLessonComplete(lesson.lessonId, correctCount, wrongCount, rewardItemId);
-      setFinished(true);
+      if (reviewIndex + 1 < reviewQueue.length) {
+        setReviewIndex((i) => i + 1);
+        return;
+      }
     }
+
+    recordLessonComplete(lesson.lessonId, correctCount, wrongCount, rewardItemId);
+    playSound('fanfare');
+    triggerHaptic('success');
+    setFinished(true);
   };
 
   const handleCloseAll = () => {
     setIndex(0);
+    setReviewQueue([]);
+    setInReviewPhase(false);
+    setReviewIndex(0);
     setAnswered(null);
     setCorrectCount(0);
     setWrongCount(0);
@@ -87,13 +126,30 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
     onClose();
   };
 
-  const progressPct = ((index + (answered ? 1 : 0)) / lesson.questions.length) * 100;
+  const handleShareCert = async () => {
+    const text = `🐾 もふまな【お迎え守護レベル Lv.1 認定】\n${petName}（${
+      species === 'cat' ? '三毛ねこ' : '赤しば'
+    }）と一緒に「お迎え＆おうち危険チェック」をクリアしたよ！✨\nhttps://mofumana.unzoo.ai/`;
+    if (Platform.OS === 'web') {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return;
+    }
+    Share.share({ message: text }).catch(() => {});
+  };
+
+  const totalSteps = lesson.questions.length + reviewQueue.length;
+  const doneSteps = inReviewPhase
+    ? lesson.questions.length + reviewIndex + (answered ? 1 : 0)
+    : index + (answered ? 1 : 0);
+  const progressPct = Math.min(100, (doneSteps / Math.max(1, totalSteps)) * 100);
 
   return (
     <Modal visible={!!lesson} animationType="slide" onRequestClose={handleCloseAll}>
       <View style={styles.container}>
         {finished ? (
-          <View style={styles.finishBox}>
+          <ScrollView contentContainerStyle={styles.finishBox} showsVerticalScrollIndicator={false}>
             <Image
               source={PET_IMAGES[species].happy}
               style={styles.finishPet}
@@ -101,8 +157,9 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
             />
             <Text style={styles.finishTitle}>レッスン完了！おつかれさま✨</Text>
             <Text style={styles.finishSub}>
-              {lesson.titleJa} をクリアしたよ！
+              「{lesson.titleJa}」をクリアしたよ！
             </Text>
+
             <View style={styles.rewardRow}>
               <View style={styles.rewardPill}>
                 <Text style={styles.rewardNum}>+{Math.max(1, correctCount)}</Text>
@@ -118,13 +175,29 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
                 <Text style={styles.rewardNum}>
                   {correctCount}/{lesson.questions.length}
                 </Text>
-                <Text style={styles.rewardLabel}>⭐ 正解</Text>
+                <Text style={styles.rewardLabel}>⭐ 初回正解</Text>
               </View>
             </View>
+
+            {/* Unit 1 Completion Certificate Card */}
+            {rewardItemId && (
+              <View style={styles.certCard}>
+                <Text style={styles.certBadge}>🏅 UNIT 1 クリア認定証</Text>
+                <Text style={styles.certTitle}>お迎え守護レベル Lv.1 認定</Text>
+                <Text style={styles.certBody}>
+                  {petName} と一緒に基本の安全チェックをマスターしました！{'\n'}
+                  お部屋に「{species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'}」が届いたよ♪
+                </Text>
+                <Pressable onPress={handleShareCert} style={styles.shareBtn}>
+                  <Text style={styles.shareBtnText}>✨ 認定結果をシェア / コピー</Text>
+                </Pressable>
+              </View>
+            )}
+
             <Pressable onPress={handleCloseAll} style={styles.nextBtn}>
               <Text style={styles.nextBtnText}>お部屋に戻っておやつをあげよう →</Text>
             </Pressable>
-          </View>
+          </ScrollView>
         ) : (
           <>
             {/* Top progress bar */}
@@ -136,9 +209,19 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
                 <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
               </View>
               <Text style={styles.counter}>
-                {index + 1}/{lesson.questions.length}
+                {inReviewPhase
+                  ? `復習 ${reviewIndex + 1}/${reviewQueue.length}`
+                  : `${index + 1}/${lesson.questions.length}`}
               </Text>
             </View>
+
+            {inReviewPhase && (
+              <View style={styles.reviewBanner}>
+                <Text style={styles.reviewBannerText}>
+                  🍪 さっきおしかった問題をもういちど！ゆっくり思い出してみよう♪
+                </Text>
+              </View>
+            )}
 
             <ScrollView
               contentContainerStyle={styles.scrollContent}
@@ -264,8 +347,10 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
                 >
                   <Text style={styles.feedbackTitle}>
                     {answered.isCorrect
-                      ? '🎉 せいかい！おやつ +1 ゲット♪'
-                      : '🍪 おしい！なぐさめクッキーをどうぞ'}
+                      ? inReviewPhase
+                        ? '✨ 復習クリア！しっかり覚えられたね♪'
+                        : '🎉 せいかい！おやつ +1 ゲット♪'
+                      : '🍪 おしい！なぐさめクッキーをどうぞ（最後に復習するよ）'}
                   </Text>
                   <Text style={styles.feedbackBody}>{question.explanationJa}</Text>
                   <Text style={styles.sourceText}>参考：{question.sourceRef}</Text>
@@ -276,7 +361,13 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
                   )}
                   <Pressable onPress={handleNext} style={styles.nextBtn}>
                     <Text style={styles.nextBtnText}>
-                      {index + 1 < lesson.questions.length ? 'つぎへ →' : 'けっかを見る →'}
+                      {!inReviewPhase && index + 1 < lesson.questions.length
+                        ? 'つぎへ →'
+                        : !inReviewPhase && reviewQueue.length > 0
+                        ? 'やさしい復習へ →'
+                        : inReviewPhase && reviewIndex + 1 < reviewQueue.length
+                        ? 'つぎの復習へ →'
+                        : 'けっかを見る →'}
                     </Text>
                   </Pressable>
                 </View>
@@ -296,7 +387,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 18,
     gap: 12,
-    marginBottom: 14,
+    marginBottom: 10,
   },
   closeBtn: {
     width: 34,
@@ -306,7 +397,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeText: { fontSize: 16, fontWeight: '800', color: COLORS.inkSoft },
+  closeText: { fontSize: 16, fontFamily: FONTS.black, color: COLORS.inkSoft },
   progressTrack: {
     flex: 1,
     height: 10,
@@ -315,7 +406,16 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   progressFill: { height: '100%', backgroundColor: COLORS.primary, borderRadius: RADIUS.pill },
-  counter: { fontSize: 12, fontWeight: '800', color: COLORS.inkSoft },
+  counter: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.inkSoft },
+  reviewBanner: {
+    marginHorizontal: 18,
+    marginBottom: 6,
+    backgroundColor: COLORS.honeyLight,
+    borderRadius: RADIUS.sm,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  reviewBannerText: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.ink, textAlign: 'center' },
   scrollContent: { padding: 18, paddingBottom: 40 },
   petRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 18 },
   miniPet: { width: 92, height: 92 },
@@ -327,9 +427,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     padding: 14,
   },
-  typeTag: { fontSize: 11, fontWeight: '800', color: COLORS.primaryDark, marginBottom: 4 },
-  itemHighlight: { fontSize: 17, fontWeight: '800', color: COLORS.ink, marginBottom: 4 },
-  promptText: { fontSize: 14, fontWeight: '700', color: COLORS.ink, lineHeight: 21 },
+  typeTag: { fontSize: 11, fontFamily: FONTS.black, color: COLORS.primaryDark, marginBottom: 4 },
+  itemHighlight: { fontSize: 17, fontFamily: FONTS.black, color: COLORS.ink, marginBottom: 4 },
+  promptText: { fontSize: 14, fontFamily: FONTS.bold, color: COLORS.ink, lineHeight: 21 },
   optionGroup: { gap: 10 },
   judgeGroup: { gap: 12 },
   optionCard: {
@@ -343,8 +443,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.safeBg,
     borderColor: COLORS.safe,
   },
-  optionText: { fontSize: 14, fontWeight: '700', color: COLORS.ink, lineHeight: 20 },
-  stepHint: { fontSize: 12, color: COLORS.inkSoft, marginBottom: 4 },
+  optionText: { fontSize: 14, fontFamily: FONTS.bold, color: COLORS.ink, lineHeight: 20 },
+  stepHint: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginBottom: 4 },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stepSelected: { borderColor: COLORS.primary, backgroundColor: COLORS.primaryLight },
   stepBadge: {
@@ -355,7 +455,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepBadgeText: { fontSize: 13, fontWeight: '800', color: COLORS.ink },
+  stepBadgeText: { fontSize: 13, fontFamily: FONTS.black, color: COLORS.ink },
   feedbackCard: {
     marginTop: 18,
     borderRadius: RADIUS.lg,
@@ -364,11 +464,12 @@ const styles = StyleSheet.create({
   },
   feedbackGood: { backgroundColor: COLORS.safeBg, borderColor: COLORS.safe },
   feedbackGentle: { backgroundColor: COLORS.cautionBg, borderColor: COLORS.honey },
-  feedbackTitle: { fontSize: 15, fontWeight: '800', color: COLORS.ink, marginBottom: 8 },
-  feedbackBody: { fontSize: 13, color: COLORS.ink, lineHeight: 20, marginBottom: 8 },
-  sourceText: { fontSize: 11, color: COLORS.inkSoft, marginBottom: 6 },
+  feedbackTitle: { fontSize: 15, fontFamily: FONTS.black, color: COLORS.ink, marginBottom: 8 },
+  feedbackBody: { fontSize: 13, fontFamily: FONTS.medium, color: COLORS.ink, lineHeight: 20, marginBottom: 8 },
+  sourceText: { fontSize: 11, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginBottom: 6 },
   emergencyText: {
     fontSize: 11,
+    fontFamily: FONTS.medium,
     color: COLORS.danger,
     backgroundColor: COLORS.white,
     padding: 10,
@@ -384,17 +485,17 @@ const styles = StyleSheet.create({
     marginTop: 6,
     width: '100%',
   },
-  nextBtnText: { color: COLORS.white, fontSize: 15, fontWeight: '800' },
+  nextBtnText: { color: COLORS.white, fontSize: 15, fontFamily: FONTS.black },
   finishBox: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 28,
+    padding: 24,
   },
-  finishPet: { width: 190, height: 190, marginBottom: 12 },
-  finishTitle: { fontSize: 22, fontWeight: '800', color: COLORS.ink, textAlign: 'center' },
-  finishSub: { fontSize: 14, color: COLORS.inkSoft, marginTop: 6, marginBottom: 20 },
-  rewardRow: { flexDirection: 'row', gap: 10, marginBottom: 24 },
+  finishPet: { width: 180, height: 180, marginBottom: 10 },
+  finishTitle: { fontSize: 22, fontFamily: FONTS.black, color: COLORS.ink, textAlign: 'center' },
+  finishSub: { fontSize: 14, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginTop: 6, marginBottom: 18 },
+  rewardRow: { flexDirection: 'row', gap: 10, marginBottom: 18 },
   rewardPill: {
     backgroundColor: COLORS.white,
     borderRadius: RADIUS.md,
@@ -404,6 +505,28 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
   },
-  rewardNum: { fontSize: 18, fontWeight: '800', color: COLORS.primaryDark },
-  rewardLabel: { fontSize: 11, fontWeight: '700', color: COLORS.inkSoft, marginTop: 2 },
+  rewardNum: { fontSize: 18, fontFamily: FONTS.black, color: COLORS.primaryDark },
+  rewardLabel: { fontSize: 11, fontFamily: FONTS.bold, color: COLORS.inkSoft, marginTop: 2 },
+  certCard: {
+    width: '100%',
+    backgroundColor: COLORS.honeyLight,
+    borderRadius: RADIUS.lg,
+    borderWidth: 2,
+    borderColor: COLORS.honey,
+    padding: 16,
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  certBadge: { fontSize: 12, fontFamily: FONTS.black, color: COLORS.primaryDark, marginBottom: 4 },
+  certTitle: { fontSize: 18, fontFamily: FONTS.black, color: COLORS.ink, marginBottom: 6 },
+  certBody: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, textAlign: 'center', lineHeight: 19, marginBottom: 12 },
+  shareBtn: {
+    backgroundColor: COLORS.white,
+    borderRadius: RADIUS.pill,
+    borderWidth: 1.5,
+    borderColor: COLORS.honey,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  shareBtnText: { fontSize: 12, fontFamily: FONTS.black, color: COLORS.ink },
 });

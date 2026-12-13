@@ -9,6 +9,12 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import {
+  useFonts,
+  ZenMaruGothic_500Medium,
+  ZenMaruGothic_700Bold,
+  ZenMaruGothic_900Black,
+} from '@expo-google-fonts/zen-maru-gothic';
 import { GuideScreen } from './src/screens/GuideScreen';
 import { LearnPathScreen } from './src/screens/LearnPathScreen';
 import { LessonModal } from './src/screens/LessonModal';
@@ -16,8 +22,9 @@ import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { RoomScreen } from './src/screens/RoomScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { AppStateProvider, useAppState } from './src/store/AppStateContext';
-import { COLORS } from './src/theme';
+import { COLORS, FONTS } from './src/theme';
 import { Lesson } from './src/types';
+import { triggerHaptic } from './src/utils/feedback';
 
 type TabKey = 'room' | 'learn' | 'guide' | 'settings';
 
@@ -71,7 +78,10 @@ const MainShell: React.FC = () => {
           return (
             <Pressable
               key={item.key}
-              onPress={() => setTab(item.key)}
+              onPress={() => {
+                triggerHaptic('light');
+                setTab(item.key);
+              }}
               style={styles.tabBtn}
             >
               <Text style={styles.tabIcon}>{item.icon}</Text>
@@ -94,12 +104,24 @@ const MainShell: React.FC = () => {
 
 export default function App() {
   const isWeb = Platform.OS === 'web';
+  const [fontsLoaded] = useFonts({
+    ZenMaruGothic_500Medium,
+    ZenMaruGothic_700Bold,
+    ZenMaruGothic_900Black,
+  });
+
   return (
     <AppStateProvider>
       <SafeAreaView style={[styles.root, isWeb && styles.webRoot]}>
         <StatusBar style="dark" />
         <View style={[styles.viewport, isWeb && styles.webViewport]}>
-          <MainShell />
+          {fontsLoaded ? (
+            <MainShell />
+          ) : (
+            <View style={styles.loading}>
+              <ActivityIndicator color={COLORS.primary} size="large" />
+            </View>
+          )}
         </View>
       </SafeAreaView>
     </AppStateProvider>
@@ -146,6 +168,6 @@ const styles = StyleSheet.create({
   },
   tabBtn: { flex: 1, alignItems: 'center', gap: 2 },
   tabIcon: { fontSize: 20 },
-  tabLabel: { fontSize: 10, fontWeight: '700', color: COLORS.inkMuted },
-  tabLabelActive: { color: COLORS.primaryDark, fontWeight: '900' },
+  tabLabel: { fontSize: 10, fontFamily: FONTS.bold, color: COLORS.inkMuted },
+  tabLabelActive: { color: COLORS.primaryDark, fontFamily: FONTS.black },
 });

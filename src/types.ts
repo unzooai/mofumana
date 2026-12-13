@@ -61,8 +61,15 @@ export interface FoodGuideItem {
   sourceRef: string;
 }
 
+export interface EmergencyStep {
+  step: number;
+  titleJa: string;
+  descJa: string;
+}
+
 export interface FoodGuideData {
   emergencyDisclaimerJa: string;
+  emergencyStepsJa: EmergencyStep[];
   items: FoodGuideItem[];
 }
 
@@ -77,4 +84,5 @@ export interface UserProgress {
   completedLessons: string[];
   unlockedItems: string[];
   isFullUnlocked: boolean;
+  soundEnabled?: boolean;
 }

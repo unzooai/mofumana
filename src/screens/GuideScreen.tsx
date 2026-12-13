@@ -9,8 +9,9 @@ import {
 } from 'react-native';
 import { FOOD_GUIDE } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
-import { COLORS, RADIUS } from '../theme';
+import { COLORS, FONTS, RADIUS } from '../theme';
 import { SafetyLevel } from '../types';
+import { triggerHaptic } from '../utils/feedback';
 
 const LEVEL_META: Record<SafetyLevel, { label: string; color: string; bg: string }> = {
   danger: { label: '× ぜったいNG', color: COLORS.danger, bg: COLORS.dangerBg },
@@ -24,6 +25,7 @@ export const GuideScreen: React.FC = () => {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | SafetyLevel>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [showEmergencyCard, setShowEmergencyCard] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -45,15 +47,49 @@ export const GuideScreen: React.FC = () => {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      <Text style={styles.title}>📖 ペット守護図鑑（オフライン対応）</Text>
+      <Text style={styles.title}>📖 ペット守護図鑑（全{FOOD_GUIDE.items.length}件）</Text>
       <Text style={styles.subtitle}>
-        現在の表示：{species === 'cat' ? '🐱 ねこ基準' : '🐶 いぬ基準'}（食べていい？ダメ？をすぐ確認）
+        現在の表示：{species === 'cat' ? '🐱 ねこ基準' : '🐶 いぬ基準'}・電波なしでもすぐ確認OK
       </Text>
+
+      {/* Collapsible Emergency 3-Step Card */}
+      <Pressable
+        onPress={() => {
+          triggerHaptic('light');
+          setShowEmergencyCard((v) => !v);
+        }}
+        style={styles.emergencyBox}
+      >
+        <View style={styles.emergencyHeader}>
+          <Text style={styles.emergencyTitle}>🚨 もしもの時の3ステップ（誤食・急変）</Text>
+          <Text style={styles.emergencyToggle}>{showEmergencyCard ? '閉じる ▲' : '開く ▼'}</Text>
+        </View>
+        {showEmergencyCard ? (
+          <View style={styles.stepsWrap}>
+            {FOOD_GUIDE.emergencyStepsJa.map((st) => (
+              <View key={st.step} style={styles.stepCard}>
+                <View style={styles.stepNumCircle}>
+                  <Text style={styles.stepNumText}>{st.step}</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.stepTitle}>{st.titleJa}</Text>
+                  <Text style={styles.stepDesc}>{st.descJa}</Text>
+                </View>
+              </View>
+            ))}
+            <Text style={styles.emergencyNote}>{FOOD_GUIDE.emergencyDisclaimerJa}</Text>
+          </View>
+        ) : (
+          <Text style={styles.emergencyPreview}>
+            タップして「自宅で吐かせない・動物病院へ伝えるメモ」をすぐ確認
+          </Text>
+        )}
+      </Pressable>
 
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="食材・植物を検索（例：ねぎ、ユリ、りんご）"
+        placeholder="食材・植物を検索（例：ねぎ、ユリ、りんご、薬）"
         placeholderTextColor={COLORS.inkMuted}
         style={styles.searchInput}
       />
@@ -61,7 +97,7 @@ export const GuideScreen: React.FC = () => {
       <View style={styles.filterRow}>
         {(
           [
-            { key: 'all', label: 'すべて' },
+            { key: 'all', label: `すべて (${FOOD_GUIDE.items.length})` },
             { key: 'danger', label: '× NG' },
             { key: 'caution', label: '△ 注意' },
             { key: 'safe', label: '○ OK' },
@@ -69,7 +105,10 @@ export const GuideScreen: React.FC = () => {
         ).map((f) => (
           <Pressable
             key={f.key}
-            onPress={() => setFilter(f.key)}
+            onPress={() => {
+              triggerHaptic('light');
+              setFilter(f.key);
+            }}
             style={[styles.filterChip, filter === f.key && styles.filterChipActive]}
           >
             <Text style={[styles.filterText, filter === f.key && styles.filterTextActive]}>
@@ -77,10 +116,6 @@ export const GuideScreen: React.FC = () => {
             </Text>
           </Pressable>
         ))}
-      </View>
-
-      <View style={styles.emergencyBanner}>
-        <Text style={styles.emergencyText}>{FOOD_GUIDE.emergencyDisclaimerJa}</Text>
       </View>
 
       <View style={styles.list}>
@@ -92,7 +127,10 @@ export const GuideScreen: React.FC = () => {
           return (
             <Pressable
               key={item.id}
-              onPress={() => setExpandedId(expanded ? null : item.id)}
+              onPress={() => {
+                triggerHaptic('light');
+                setExpandedId(expanded ? null : item.id);
+              }}
               style={styles.card}
             >
               <View style={styles.cardTop}>
@@ -122,8 +160,45 @@ export const GuideScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 18, paddingBottom: 34 },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.ink },
-  subtitle: { fontSize: 12, color: COLORS.inkSoft, marginTop: 4, marginBottom: 14 },
+  title: { fontSize: 20, fontFamily: FONTS.black, color: COLORS.ink },
+  subtitle: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginTop: 4, marginBottom: 12 },
+  emergencyBox: {
+    backgroundColor: COLORS.dangerBg,
+    borderRadius: RADIUS.md,
+    borderWidth: 1.5,
+    borderColor: '#F3C4C4',
+    padding: 12,
+    marginBottom: 12,
+  },
+  emergencyHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  emergencyTitle: { fontSize: 13, fontFamily: FONTS.black, color: COLORS.danger },
+  emergencyToggle: { fontSize: 11, fontFamily: FONTS.bold, color: COLORS.danger },
+  emergencyPreview: { fontSize: 11, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginTop: 4 },
+  stepsWrap: { marginTop: 10, gap: 8 },
+  stepCard: {
+    flexDirection: 'row',
+    gap: 10,
+    backgroundColor: COLORS.white,
+    borderRadius: RADIUS.sm,
+    padding: 10,
+    alignItems: 'flex-start',
+  },
+  stepNumCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: COLORS.danger,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNumText: { color: COLORS.white, fontSize: 12, fontFamily: FONTS.black },
+  stepTitle: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.ink },
+  stepDesc: { fontSize: 11, fontFamily: FONTS.medium, color: COLORS.inkSoft, marginTop: 2, lineHeight: 16 },
+  emergencyNote: { fontSize: 10, fontFamily: FONTS.medium, color: COLORS.danger, lineHeight: 15, marginTop: 2 },
   searchInput: {
     backgroundColor: COLORS.white,
     borderRadius: RADIUS.pill,
@@ -132,26 +207,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 11,
     fontSize: 14,
+    fontFamily: FONTS.medium,
     color: COLORS.ink,
-    marginBottom: 12,
+    marginBottom: 10,
   },
-  filterRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  filterRow: { flexDirection: 'row', gap: 8, marginBottom: 12, flexWrap: 'wrap' },
   filterChip: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 13,
     paddingVertical: 7,
     borderRadius: RADIUS.pill,
     backgroundColor: COLORS.cardSoft,
   },
   filterChipActive: { backgroundColor: COLORS.ink },
-  filterText: { fontSize: 12, fontWeight: '800', color: COLORS.inkSoft },
+  filterText: { fontSize: 12, fontFamily: FONTS.bold, color: COLORS.inkSoft },
   filterTextActive: { color: COLORS.white },
-  emergencyBanner: {
-    backgroundColor: COLORS.dangerBg,
-    borderRadius: RADIUS.sm,
-    padding: 10,
-    marginBottom: 14,
-  },
-  emergencyText: { fontSize: 11, color: COLORS.danger, lineHeight: 16, fontWeight: '600' },
   list: { gap: 10 },
   card: {
     backgroundColor: COLORS.white,
@@ -161,17 +230,17 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
-  itemCategory: { fontSize: 10, fontWeight: '700', color: COLORS.inkMuted },
-  itemName: { fontSize: 15, fontWeight: '800', color: COLORS.ink },
+  itemCategory: { fontSize: 10, fontFamily: FONTS.bold, color: COLORS.inkMuted },
+  itemName: { fontSize: 15, fontFamily: FONTS.black, color: COLORS.ink },
   levelBadge: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: RADIUS.pill },
-  levelText: { fontSize: 11, fontWeight: '800' },
-  summary: { fontSize: 12, color: COLORS.inkSoft, lineHeight: 18 },
+  levelText: { fontSize: 11, fontFamily: FONTS.black },
+  summary: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.inkSoft, lineHeight: 18 },
   detailBox: {
     marginTop: 10,
     paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
   },
-  detailText: { fontSize: 12, color: COLORS.ink, lineHeight: 19, marginBottom: 6 },
-  sourceText: { fontSize: 10, color: COLORS.inkMuted },
+  detailText: { fontSize: 12, fontFamily: FONTS.medium, color: COLORS.ink, lineHeight: 19, marginBottom: 6 },
+  sourceText: { fontSize: 10, fontFamily: FONTS.medium, color: COLORS.inkMuted },
 });
