@@ -9,3 +9,7 @@ web-build/
 *.key
 *.mobileprovision
 *.orig.*
+android/
+ios/
+build/
+store_assets/screenshots/raw_*.png
