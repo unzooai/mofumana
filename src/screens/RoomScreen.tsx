@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Image,
-  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -186,12 +185,12 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
 
       {/* Cozy Picture-Book Room Stage */}
       <View style={styles.roomFrame}>
-        <ImageBackground
-          source={ROOM_ASSETS.bg}
-          style={styles.roomBg}
-          imageStyle={styles.roomBgImage}
-          resizeMode="cover"
-        >
+        <View style={styles.roomBg}>
+          <Image
+            source={ROOM_ASSETS.bg}
+            style={styles.roomBgFill}
+            resizeMode="stretch"
+          />
           <View style={styles.bubble}>
             <Text style={styles.bubbleText}>{speech}</Text>
           </View>
@@ -256,7 +255,7 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
               <Text style={styles.tapHint}>タップしてなでる 💛</Text>
             </View>
           </Pressable>
-        </ImageBackground>
+        </View>
 
         {/* Info & Actions Footer */}
         <View style={styles.roomFooter}>
@@ -372,14 +371,21 @@ const styles = StyleSheet.create({
   },
   roomBg: {
     padding: 14,
-    paddingBottom: 12,
+    paddingBottom: 10,
     alignItems: 'center',
-    minHeight: 280,
+    height: 312,
     justifyContent: 'space-between',
+    position: 'relative',
+    overflow: 'hidden',
   },
-  roomBgImage: {
-    borderTopLeftRadius: RADIUS.lg - 2,
-    borderTopRightRadius: RADIUS.lg - 2,
+  roomBgFill: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
   },
   bubble: {
     backgroundColor: 'rgba(255,255,255,0.94)',
@@ -401,25 +407,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     width: '100%',
-    height: 218,
+    height: 224,
     position: 'relative',
   },
   bedImage: {
     position: 'absolute',
     right: 6,
-    bottom: 16,
-    width: 108,
-    height: 108,
+    bottom: 24,
+    width: 104,
+    height: 104,
   },
   floorShadow: {
     position: 'absolute',
-    bottom: 24,
-    width: 132,
-    height: 20,
-    borderRadius: 66,
-    backgroundColor: 'rgba(78, 52, 46, 0.16)',
+    bottom: 26,
+    width: 126,
+    height: 18,
+    borderRadius: 63,
+    backgroundColor: 'rgba(78, 52, 46, 0.18)',
   },
-  petImage: { width: 196, height: 196, marginBottom: 4 },
+  petImage: { width: 174, height: 174, marginBottom: 8 },
   particle: {
     position: 'absolute',
     top: 76,

@@ -147,7 +147,8 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
 
   return (
     <Modal visible={!!lesson} animationType="slide" onRequestClose={handleCloseAll}>
-      <View style={styles.container}>
+      <View style={styles.outer}>
+        <View style={styles.container}>
         {finished ? (
           <ScrollView contentContainerStyle={styles.finishBox} showsVerticalScrollIndicator={false}>
             <Image
@@ -375,13 +376,15 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
             </ScrollView>
           </>
         )}
+        </View>
       </View>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.bg, paddingTop: 48 },
+  outer: { flex: 1, backgroundColor: COLORS.bg, alignItems: 'center' },
+  container: { flex: 1, width: '100%', maxWidth: 440, backgroundColor: COLORS.bg, paddingTop: 48 },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',

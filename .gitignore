@@ -13,3 +13,4 @@ android/
 ios/
 build/
 store_assets/screenshots/raw_*.png
+.gstack/
