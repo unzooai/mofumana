@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.mofumana.app",
-      "versionCode": 2,
+      "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFF6E5"
