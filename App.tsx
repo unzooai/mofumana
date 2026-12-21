@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
   Pressable,
-  SafeAreaView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import {
   useFonts,
@@ -104,27 +104,37 @@ const MainShell: React.FC = () => {
 
 export default function App() {
   const isWeb = Platform.OS === 'web';
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     ZenMaruGothic_500Medium,
     ZenMaruGothic_700Bold,
     ZenMaruGothic_900Black,
   });
+  const [fontTimedOut, setFontTimedOut] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setFontTimedOut(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const ready = fontsLoaded || Boolean(fontError) || fontTimedOut;
 
   return (
-    <AppStateProvider>
-      <SafeAreaView style={[styles.root, isWeb && styles.webRoot]}>
-        <StatusBar style="dark" />
-        <View style={[styles.viewport, isWeb && styles.webViewport]}>
-          {fontsLoaded ? (
-            <MainShell />
-          ) : (
-            <View style={styles.loading}>
-              <ActivityIndicator color={COLORS.primary} size="large" />
-            </View>
-          )}
-        </View>
-      </SafeAreaView>
-    </AppStateProvider>
+    <SafeAreaProvider>
+      <AppStateProvider>
+        <SafeAreaView style={[styles.root, isWeb && styles.webRoot]} edges={['top', 'bottom']}>
+          <StatusBar style="dark" />
+          <View style={[styles.viewport, isWeb && styles.webViewport]}>
+            {ready ? (
+              <MainShell />
+            ) : (
+              <View style={styles.loading}>
+                <ActivityIndicator color={COLORS.primary} size="large" />
+              </View>
+            )}
+          </View>
+        </SafeAreaView>
+      </AppStateProvider>
+    </SafeAreaProvider>
   );
 }
 
