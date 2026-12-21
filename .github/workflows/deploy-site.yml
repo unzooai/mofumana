@@ -1,0 +1,54 @@
+name: Deploy Website to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mofumana-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy docs/ to Cloudflare Pages (mofumana)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Cloudflare secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID in GitHub Repository Secrets."
+            exit 1
+          fi
+
+      - name: Stage public static site files
+        run: |
+          rm -rf _site_dist && mkdir -p _site_dist
+          for f in index.html privacy_policy_ja.html robots.txt sitemap.xml; do
+            [ -f "docs/$f" ] && cp "docs/$f" _site_dist/
+          done
+          for d in assets articles; do
+            [ -d "docs/$d" ] && cp -R "docs/$d" _site_dist/
+          done
+          find _site_dist -name ".DS_Store" -delete
+          find _site_dist -type f | sort
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site_dist --project-name=mofumana --branch=main
