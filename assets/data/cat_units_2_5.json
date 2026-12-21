@@ -1,0 +1,786 @@
+[
+  {
+    "packId": "core_cat",
+    "species": "cat",
+    "unitId": "cat_u2",
+    "order": 2,
+    "isPaid": false,
+    "titleJa": "ねこ語マスター",
+    "subtitleJa": "しっぽ・まばたき・ゴロゴロのほんとの気持ち",
+    "rewardItemId": "item_cat_tower",
+    "rewardItemNameJa": "ミニキャットタワー",
+    "lessons": [
+      {
+        "lessonId": "cat_u2_l1",
+        "order": 1,
+        "titleJa": "しっぽと耳の気持ちサイン",
+        "icon": "cat_mood",
+        "questions": [
+          {
+            "id": "q_cat_u2_l1_1",
+            "type": "body_match",
+            "itemNameJa": "しっぽをピン！とまっすぐ立てて近づく",
+            "promptJa": "このときの猫ちゃんの気持ちはどれ？",
+            "options": [
+              { "id": "a", "textJa": "うれしい・甘えたい（ご機嫌のあいさつ）", "isCorrect": true },
+              { "id": "b", "textJa": "今すぐひとりにしてほしい（怒っている）", "isCorrect": false },
+              { "id": "c", "textJa": "体調が悪くて震えている", "isCorrect": false }
+            ],
+            "explanationJa": "しっぽをピンと立てて近づいてくるのは、子猫が母猫に甘えるときと同じ「大好き・ご機嫌」のサインです。やさしく声をかけてあげましょう。",
+            "unlockGuideId": "guide_cat_tail",
+            "sourceRef": "環境省 適正飼養ガイドライン・一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l1_2",
+            "type": "body_match",
+            "itemNameJa": "耳を横に倒す（イカ耳）＋しっぽを床にパタンパタン",
+            "promptJa": "このサインが出たらどう接するのがやさしい？",
+            "options": [
+              { "id": "a", "textJa": "喜んでいるのでもっとなで続ける", "isCorrect": false },
+              { "id": "b", "textJa": "イライラ・警戒のサインなので、そっと距離を置く", "isCorrect": true },
+              { "id": "c", "textJa": "抱っこして別の部屋へ連れていく", "isCorrect": false }
+            ],
+            "explanationJa": "犬と違い、猫がしっぽを大きくパタンパタン振ったり耳を横に倒したりしているときは「もう十分・不快」の合図。無理に触らずそっとしてあげると信頼が深まります。",
+            "unlockGuideId": "guide_cat_tail",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃんがお腹を見せてゴロンと寝転がったよ。どうする？",
+            "options": [
+              { "id": "a", "textJa": "リラックスの証！でもお腹は急所なので、まずあご下や頬からやさしくなでる", "isCorrect": true },
+              { "id": "b", "textJa": "お腹を強くこすって遊ぶのが一番喜ぶ", "isCorrect": false }
+            ],
+            "explanationJa": "「ヘソ天」は安心しているサインですが、急にお腹を触られると驚いて猫パンチが出る子も多いです。まずは好きなあご下や耳の後ろから様子を見ましょう。",
+            "unlockGuideId": "guide_cat_body",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l1_4",
+            "type": "body_match",
+            "itemNameJa": "しっぽの毛がブラシのようにブワッと逆立つ",
+            "promptJa": "このときの猫ちゃんはどんな状態？",
+            "options": [
+              { "id": "a", "textJa": "強い驚き・恐怖や興奮で体を大きく見せている", "isCorrect": true },
+              { "id": "b", "textJa": "眠たくてうとうとしている", "isCorrect": false },
+              { "id": "c", "textJa": "ごはんのおねだり", "isCorrect": false }
+            ],
+            "explanationJa": "急な物音や見知らぬ存在に驚いたとき、しっぽの毛を逆立てて身を守ろうとします。落ち着くまで静かに見守りましょう。",
+            "unlockGuideId": "guide_cat_tail",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u2_l2",
+        "order": 2,
+        "titleJa": "まばたき＆ゴロゴロのひみつ",
+        "icon": "sparkle",
+        "questions": [
+          {
+            "id": "q_cat_u2_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃんと目が合ったとき、ゆっくりまばたきしてくれたよ。どう返すのがおすすめ？",
+            "options": [
+              { "id": "a", "textJa": "目をそらさずじっと見つめ続ける", "isCorrect": false },
+              { "id": "b", "textJa": "こちらもゆっくりまばたきを返す（猫のキス）", "isCorrect": true }
+            ],
+            "explanationJa": "猫にとってじっと見つめ合うのは敵意のサインですが、ゆっくりまばたきをするのは「敵意がないよ・大好き」という安心のあいさつです。",
+            "unlockGuideId": "guide_cat_blink",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "猫が「ゴロゴロ」喉を鳴らしているのは、いつでも幸せなときだけ？",
+            "options": [
+              { "id": "a", "textJa": "はい、ご機嫌なときしか鳴らさない", "isCorrect": false },
+              { "id": "b", "textJa": "甘えるとき以外にも、不安・痛み・体調不良で自分を落ち着かせるために鳴らすことがある", "isCorrect": true }
+            ],
+            "explanationJa": "ゴロゴロ音はリラックス時が代表ですが、けがや体調不良のときに自分を励ますため鳴らすこともあります。食欲や元気がないのにゴロゴロしているときは受診の目安にしましょう。",
+            "unlockGuideId": "guide_cat_purr",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l2_3",
+            "type": "body_match",
+            "itemNameJa": "飼い主さんの足や家具に頬をスリスリこすりつける",
+            "promptJa": "これはどんな意味がある行動？",
+            "options": [
+              { "id": "a", "textJa": "自分のにおい（フェロモン）をつけて安心・親愛を表している", "isCorrect": true },
+              { "id": "b", "textJa": "皮膚がかゆいだけの行動", "isCorrect": false },
+              { "id": "c", "textJa": "お部屋から出ていきたいサイン", "isCorrect": false }
+            ],
+            "explanationJa": "猫の頬やあごにはにおいを出す腺があり、大切な相手や自分のテリトリーにスリスリして「安心できる仲間」と確認しています。",
+            "unlockGuideId": "guide_cat_scent",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l2_4",
+            "type": "step_order",
+            "promptJa": "初めて会う猫ちゃんと仲良くなるやさしい手順を並べてみよう",
+            "steps": [
+              { "id": "s1", "textJa": "目をじっと見ず、体を低くして静かに待つ" },
+              { "id": "s2", "textJa": "猫の鼻先に指先をそっと出し、においを嗅いでもらう" },
+              { "id": "s3", "textJa": "スリスリしてくれたら、あご下や頬をやさしくなでる" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "猫のペースに合わせて「指のにおい挨拶」から始めると、怖がらせずに仲良くなれます。",
+            "unlockGuideId": "guide_cat_greet",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u2_l3",
+        "order": 3,
+        "titleJa": "遊びと爪とぎのコツ",
+        "icon": "toy",
+        "questions": [
+          {
+            "id": "q_cat_u2_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "子猫と遊ぶとき、飼い主さんの手や指をおもちゃ代わりにしてもいい？",
+            "options": [
+              { "id": "a", "textJa": "かわいくて距離が縮まるのでおすすめ", "isCorrect": false },
+              { "id": "b", "textJa": "手を噛むクセがつきやすいため、必ず猫じゃらし等のおもちゃを使う", "isCorrect": true }
+            ],
+            "explanationJa": "手で遊ぶと「人の手＝獲物」と覚えてしまい、大人になったときに強い噛みグセにつながります。手は「なでる・おやつをあげるやさしい存在」にしましょう。",
+            "unlockGuideId": "guide_cat_play",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "猫が家具で爪とぎをしてしまうとき、一番効果的な対策は？",
+            "options": [
+              { "id": "a", "textJa": "大声で叱って爪とぎ自体をやめさせる", "isCorrect": false },
+              { "id": "b", "textJa": "爪とぎは本能なので、好みの素材（段ボール・麻など）の爪とぎを複数箇所に置く", "isCorrect": true }
+            ],
+            "explanationJa": "爪とぎは古い爪をはがす・気分転換・マーキングという大切な本能です。寝起きに伸びをする場所や部屋の角に好みの爪とぎを置くと家具を守れます。",
+            "unlockGuideId": "guide_cat_scratch",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "夜の「運動会（急に走り回る行動）」を落ち着かせる工夫は？",
+            "options": [
+              { "id": "a", "textJa": "寝る前に10〜15分ほどおもちゃでしっかり遊び、そのあとごはんをあげる", "isCorrect": true },
+              { "id": "b", "textJa": "一日中ケージに閉じ込めて体力を温存させる", "isCorrect": false }
+            ],
+            "explanationJa": "猫には「狩り（遊び）→食事→毛づくろい→睡眠」のリズムがあります。寝る前にしっかり遊んでからごはんをあげると満足して眠りやすくなります。",
+            "unlockGuideId": "guide_cat_play",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u2_l3_4",
+            "type": "scenario_choice",
+            "promptJa": "遊び終わったあとの猫じゃらし（ひも付きおもちゃ）はどう片付ける？",
+            "options": [
+              { "id": "a", "textJa": "いつでも遊べるように床に置きっぱなしにする", "isCorrect": false },
+              { "id": "b", "textJa": "ひもや羽の誤飲を防ぐため、必ず引き出しや扉の中にしまう", "isCorrect": true }
+            ],
+            "explanationJa": "猫の舌はザラザラして後ろ向きにトゲがあるため、ひもを一度口にすると吐き出せず飲み込んでしまいやすいです。遊んだら必ずしまいましょう。",
+            "unlockGuideId": "guide_cat_string",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_cat",
+    "species": "cat",
+    "unitId": "cat_u3",
+    "order": 3,
+    "isPaid": false,
+    "titleJa": "四季のお世話と健康習慣",
+    "subtitleJa": "換毛期・夏の熱中症・冬のこたつと水分補給",
+    "rewardItemId": "item_cat_kotatsu",
+    "rewardItemNameJa": "ぽかぽかこたつ",
+    "lessons": [
+      {
+        "lessonId": "cat_u3_l1",
+        "order": 1,
+        "titleJa": "夏の留守番と熱中症対策",
+        "icon": "season",
+        "questions": [
+          {
+            "id": "q_cat_u3_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "真夏にお出かけするとき、お部屋の空調はどうする？",
+            "options": [
+              { "id": "a", "textJa": "扇風機だけ回しておけば猫は暑さに強いので大丈夫", "isCorrect": false },
+              { "id": "b", "textJa": "エアコンをつけっぱなしにし、涼しい場所と暖かい場所を選べるようにする", "isCorrect": true }
+            ],
+            "explanationJa": "猫は汗腺が肉球などに限られるため、扇風機だけでは十分に体温を下げられません。日本の夏は室温26〜28℃前後を目安にエアコンをつけ、冷えすぎ防止に逃げ場も用意しましょう。",
+            "unlockGuideId": "guide_cat_summer",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "夏のお留守番で「飲み水」の置き方として安心なのは？",
+            "options": [
+              { "id": "a", "textJa": "1か所だけ決まった場所に置く", "isCorrect": false },
+              { "id": "b", "textJa": "ひっくり返しても困らないよう、涼しい場所を含め複数か所に置く", "isCorrect": true }
+            ],
+            "explanationJa": "水皿を倒してしまったり、部屋の温度差で移動した先で飲めなくなったりするのを防ぐため、2か所以上に新鮮なお水を置いておくと安心です。",
+            "unlockGuideId": "guide_cat_water",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "猫が口を開けてハァハァと息をしている（パンティング）のを見たら？",
+            "options": [
+              { "id": "a", "textJa": "犬と同じく普段からよくあるので様子見でOK", "isCorrect": false },
+              { "id": "b", "textJa": "猫の開口呼吸は熱中症や心臓・呼吸器の緊急サインになり得るため速やかに病院へ相談", "isCorrect": true }
+            ],
+            "explanationJa": "激しい運動直後以外で猫が口を開けて呼吸しているのは要注意サインです。涼しい場所に移しつつ、速やかに動物病院へ連絡しましょう。",
+            "unlockGuideId": "guide_cat_summer",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_cat_u3_l1_4",
+            "type": "food_judge",
+            "itemNameJa": "茹でた鶏ささみ（味付けなし・冷ました少量）",
+            "promptJa": "食欲が落ちた夏のごほうびトッピングにどう？",
+            "correctLevel": "safe",
+            "explanationJa": "中までしっかり加熱し、味付けせず冷ました少量なら人気のごほうび・水分補給のきっかけになります。主食は総合栄養食を基本にしましょう。",
+            "unlockGuideId": "food_chicken",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u3_l2",
+        "order": 2,
+        "titleJa": "冬のこたつ＆お水飲み工夫",
+        "icon": "water",
+        "questions": [
+          {
+            "id": "q_cat_u3_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "冬に猫ちゃんが人間用のこたつに入るのが大好き！気をつけたいポイントは？",
+            "options": [
+              { "id": "a", "textJa": "布団を少し開けて空気の通り道を作り、低温やけどや脱水に気をつける", "isCorrect": true },
+              { "id": "b", "textJa": "強モードのまま布団をしっかり閉じて温めてあげる", "isCorrect": false }
+            ],
+            "explanationJa": "人間用こたつは内部が高温・乾燥しやすく、低温やけど・脱水・酸欠のリスクがあります。温度は弱〜切る、布団の端を少し開ける、またはペット用こたつを選ぶのが安心です。",
+            "unlockGuideId": "guide_cat_winter",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "冬は猫の飲水量が減って泌尿器トラブルが増えやすい季節。おすすめの工夫は？",
+            "options": [
+              { "id": "a", "textJa": "ぬるま湯にする・ウェットフードを取り入れる・水飲み場を増やす", "isCorrect": true },
+              { "id": "b", "textJa": "人間用の煮干しをたくさんあげて喉を渇かせる", "isCorrect": false }
+            ],
+            "explanationJa": "冷たいお水を嫌がる猫には人肌程度のぬるま湯やウェットフードが効果的です。人間用の煮干しは塩分・ミネラル過多になるため避けましょう。",
+            "unlockGuideId": "guide_cat_water",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l2_3",
+            "type": "food_judge",
+            "itemNameJa": "人間用の煮干し・かつお節",
+            "promptJa": "毎日のトッピングにあげてもいい？",
+            "correctLevel": "caution",
+            "explanationJa": "人間用は塩分やマグネシウムが多く、泌尿器や腎臓の負担になりやすいです。与えるならペット用の減塩製品をほんの少量にとどめましょう。",
+            "unlockGuideId": "food_niboshi",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l2_4",
+            "type": "scenario_choice",
+            "promptJa": "猫が何度もトイレに行くのにおしっこがほとんど出ていない様子。どうする？",
+            "options": [
+              { "id": "a", "textJa": "2〜3日様子を見る", "isCorrect": false },
+              { "id": "b", "textJa": "尿道閉塞など緊急性の高い状態の可能性があるため、すぐ動物病院へ連絡する", "isCorrect": true }
+            ],
+            "explanationJa": "特におしっこが半日〜24時間以上出ない状態は命に関わる緊急事態になり得ます。排尿回数と量の毎日チェックがとても大切です。",
+            "unlockGuideId": "guide_cat_urinary",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u3_l3",
+        "order": 3,
+        "titleJa": "換毛期のブラッシング＆健康チェック",
+        "icon": "health",
+        "questions": [
+          {
+            "id": "q_cat_u3_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "春・秋の換毛期にこまめなブラッシングが大切な理由は？",
+            "options": [
+              { "id": "a", "textJa": "毛づくろいで飲み込む抜け毛を減らし、毛球症や皮膚トラブルを防ぐため", "isCorrect": true },
+              { "id": "b", "textJa": "見た目をふわふわにするためだけで健康には関係ない", "isCorrect": false }
+            ],
+            "explanationJa": "抜け毛を多く飲み込むと吐き戻しや腸の詰まりにつながることがあります。短毛種でも週数回、長毛種は毎日やさしくブラッシングしてあげましょう。",
+            "unlockGuideId": "guide_cat_groom",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "完全室内飼いの猫ちゃんでも、定期的なワクチンやノミ・ダニ対策を考える理由は？",
+            "options": [
+              { "id": "a", "textJa": "飼い主の靴や衣類からウイルス・寄生虫を持ち込んだり、災害時に同行避難する可能性があるため", "isCorrect": true },
+              { "id": "b", "textJa": "室内飼いなら一生動物病院に行く必要はない", "isCorrect": false }
+            ],
+            "explanationJa": "完全室内飼いでも人経由での感染や、万一の脱走・ペットホテル・避難所利用に備え、かかりつけ医と生活環境に合った予防計画を相談しておくと安心です。",
+            "unlockGuideId": "guide_cat_vaccine",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u3_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "猫がごはんを丸1日〜1日半まったく食べないとき、どう考える？",
+            "options": [
+              { "id": "a", "textJa": "好き嫌いだから3日くらい放置して大丈夫", "isCorrect": false },
+              { "id": "b", "textJa": "猫は絶食が続くと肝臓に負担（肝リピドーシス等）がかかるため早めに病院へ相談する", "isCorrect": true }
+            ],
+            "explanationJa": "猫は24〜48時間以上食べない状態が続くと肝臓に大きな負担がかかりやすい動物です。「食べない」が丸1日続いたら早めに相談しましょう。",
+            "unlockGuideId": "guide_cat_health",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_cat_u3_l3_4",
+            "type": "step_order",
+            "promptJa": "猫の歯みがきを無理なく習慣にするステップを並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "口まわりに触れてすぐごほうびをあげる（口タッチに慣れる）" },
+              { "id": "s2", "textJa": "猫用歯みがきシートやガーゼで歯の表面をやさしくふく" },
+              { "id": "s3", "textJa": "慣れてきたら猫用歯ブラシで奥歯まで少しずつ磨く" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "いきなり歯ブラシを口に入れると嫌いになりやすいです。人間用の歯磨き粉（キシリトール等）は絶対に使わず、猫用アイテムで一歩ずつ慣らしましょう。",
+            "unlockGuideId": "guide_cat_dental",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_cat",
+    "species": "cat",
+    "unitId": "cat_u4",
+    "order": 4,
+    "isPaid": false,
+    "titleJa": "もしもの防災＆暮らしマナー",
+    "subtitleJa": "台風・地震の「同行避難」とキャリー慣らし",
+    "rewardItemId": "item_cat_bousai",
+    "rewardItemNameJa": "安心防災リュック",
+    "lessons": [
+      {
+        "lessonId": "cat_u4_l1",
+        "order": 1,
+        "titleJa": "「同行避難」ってなに？",
+        "icon": "shield",
+        "questions": [
+          {
+            "id": "q_cat_u4_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "環境省が推奨するペットとの「同行避難」の正しい意味は？",
+            "options": [
+              { "id": "a", "textJa": "災害時にペットと一緒に安全な場所まで避難すること（避難所で必ず同室とは限らない）", "isCorrect": true },
+              { "id": "b", "textJa": "避難所の居室でペットをリードなしで自由に過ごさせること", "isCorrect": false }
+            ],
+            "explanationJa": "「同行避難」はペットと一緒に避難所まで逃げることを指します。避難先では専用スペースで預かりになることも多いため、自治体のルールを事前に確認しておきましょう。",
+            "unlockGuideId": "guide_cat_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃん用の防災備蓄（フード・水・猫砂）は最低どれくらい準備するのが目安？",
+            "options": [
+              { "id": "a", "textJa": "1〜2日分あれば十分", "isCorrect": false },
+              { "id": "b", "textJa": "最低5日分（できれば7日分以上）を目安にローリングストックする", "isCorrect": true }
+            ],
+            "explanationJa": "環境省ガイドラインでは、人用の支援物資よりペット用品は届きにくいため最低5日分（できれば7日分以上）の備蓄が推奨されています。療法食の子は特に多めに備えましょう。",
+            "unlockGuideId": "guide_cat_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "災害時、パニックになった猫をキャリーへ安全に入れるのに役立つアイテムは？",
+            "options": [
+              { "id": "a", "textJa": "洗濯ネット（猫をやさしく包んでからキャリーに入れる）", "isCorrect": true },
+              { "id": "b", "textJa": "リードだけつけて抱っこで歩く", "isCorrect": false }
+            ],
+            "explanationJa": "猫は驚くとすり抜けて脱走しやすいです。洗濯ネットに包むと視界が落ち着き、キャリー移動や避難先での診察時も脱走防止に役立ちます。",
+            "unlockGuideId": "guide_cat_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l1_4",
+            "type": "step_order",
+            "promptJa": "地震が起きたとき、ペットの安全を守る優先順位を並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "まずは飼い主自身の身を守る（飼い主が無事でないとペットを守れない）" },
+              { "id": "s2", "textJa": "揺れが収まったらドアや窓の脱走に気をつけつつ猫の居場所を確認" },
+              { "id": "s3", "textJa": "避難が必要なら洗濯ネット＆キャリーに入れて防災バッグと同行避難" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "まず自分の安全確保が最優先です。揺れで家具が倒れないよう、普段からケージ周りやキャットタワーの転倒防止もしておきましょう。",
+            "unlockGuideId": "guide_cat_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u4_l2",
+        "order": 2,
+        "titleJa": "キャリー慣らし＆迷子対策",
+        "icon": "home",
+        "questions": [
+          {
+            "id": "q_cat_u4_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃんがキャリーバッグを怖がらないようにする一番のコツは？",
+            "options": [
+              { "id": "a", "textJa": "動物病院に行くときだけ押し入れから出す", "isCorrect": false },
+              { "id": "b", "textJa": "普段からリビングに扉を開けて置き、中でおやつや昼寝ができる安心ハウスにする", "isCorrect": true }
+            ],
+            "explanationJa": "病院のときだけ出すと「キャリー＝怖い場所」と覚えてしまいます。普段からお気に入りの毛布を敷いてお部屋に出しておくと、いざというときスムーズに入れます。",
+            "unlockGuideId": "guide_cat_carrier",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "完全室内飼いの猫に首輪をつける場合、選ぶべきタイプは？",
+            "options": [
+              { "id": "a", "textJa": "引っかかっても強い力で外れる「セーフティバックル（安全首輪）」", "isCorrect": true },
+              { "id": "b", "textJa": "絶対に外れない丈夫なベルトタイプ", "isCorrect": false }
+            ],
+            "explanationJa": "猫は高い所や狭い隙間に登るため、外れない首輪だと引っかかって窒息する危険があります。必ずセーフティバックルを選び、指1〜2本入る余裕を持たせましょう。",
+            "unlockGuideId": "guide_cat_id",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l2_3",
+            "type": "scenario_choice",
+            "promptJa": "マイクロチップを装着したあと、飼い主さんが忘れてはいけない手続きは？",
+            "options": [
+              { "id": "a", "textJa": "環境省データベース等への飼い主情報登録（引っ越し時の住所変更も）", "isCorrect": true },
+              { "id": "b", "textJa": "チップが入っていれば自動でGPS追跡されるので登録は不要", "isCorrect": false }
+            ],
+            "explanationJa": "マイクロチップはGPSではなく15桁の識別番号です。飼い主さんの連絡先が登録・最新化されていて初めて迷子時に連絡が届きます。",
+            "unlockGuideId": "guide_cat_id",
+            "sourceRef": "環境省 マイクロチップ登録制度資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l2_4",
+            "type": "scenario_choice",
+            "promptJa": "防災用にスマホや紙で残しておくと心強い「迷子対策」は？",
+            "options": [
+              { "id": "a", "textJa": "猫の正面・柄がわかる写真、飼い主と一緒に写った写真、ワクチン履歴のメモ", "isCorrect": true },
+              { "id": "b", "textJa": "名前だけ覚えておけば十分", "isCorrect": false }
+            ],
+            "explanationJa": "飼い主と一緒に写った写真は、万一保護されたときに「自分の子である証明」としてとても役立ちます。",
+            "unlockGuideId": "guide_cat_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u4_l3",
+        "order": 3,
+        "titleJa": "賃貸＆ご近所安心マナー",
+        "icon": "sparkle",
+        "questions": [
+          {
+            "id": "q_cat_u4_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "マンションのベランダに猫ちゃんを出して日向ぼっこさせてもいい？",
+            "options": [
+              { "id": "a", "textJa": "高い階なら飛び降りないので安心", "isCorrect": false },
+              { "id": "b", "textJa": "鳥や虫を追って落下・隣室へ移動する事故が多いため、室内で窓辺から楽しむ", "isCorrect": true }
+            ],
+            "explanationJa": "「猫は落ちても大丈夫」は誤解で、高層階からの転落事故は重傷につながります。網戸ロックをした室内の窓辺で日向ぼっこを楽しみましょう。",
+            "unlockGuideId": "guide_cat_indoor",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "集合住宅で猫と暮らすとき、防音・傷対策として効果的なのは？",
+            "options": [
+              { "id": "a", "textJa": "ジョイントマットやラグを敷き、壁の角には爪とぎや保護シートを設置する", "isCorrect": true },
+              { "id": "b", "textJa": "フローリングのままにして走ったら叱る", "isCorrect": false }
+            ],
+            "explanationJa": "マットやラグは下の階への足音軽減になるだけでなく、猫がジャンプ着地するときの関節保護にも役立ちます。",
+            "unlockGuideId": "guide_cat_indoor",
+            "sourceRef": "一般飼育知識をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "環境省が「猫の完全室内飼育」を推奨している主な理由は？",
+            "options": [
+              { "id": "a", "textJa": "交通事故・感染症・迷子・ご近所のフン尿トラブルから猫と地域を守るため", "isCorrect": true },
+              { "id": "b", "textJa": "外に出ると毛の色が変わるから", "isCorrect": false }
+            ],
+            "explanationJa": "室内飼育の猫は外に出る猫と比べて平均寿命が長いとされています。キャットタワーなど上下運動できる空間を作れば、室内でも十分に満足できます。",
+            "unlockGuideId": "guide_cat_indoor",
+            "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u4_l3_4",
+            "type": "scenario_choice",
+            "promptJa": "不妊・去勢手術を検討する主なメリットは？",
+            "options": [
+              { "id": "a", "textJa": "望まない繁殖や発情期の強いストレス・スプレー行動、生殖器系の病気リスクを減らせる", "isCorrect": true },
+              { "id": "b", "textJa": "手術をすると一切ごはんを食べなくなる", "isCorrect": false }
+            ],
+            "explanationJa": "発情の鳴き声やマーキングによるストレス軽減と健康面のメリットがあります。術後は太りやすくなるため食事管理も合わせて相談しましょう。",
+            "unlockGuideId": "guide_cat_care",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_cat",
+    "species": "cat",
+    "unitId": "cat_u5",
+    "order": 5,
+    "isPaid": false,
+    "titleJa": "ずっと一緒・シニア期と費用",
+    "subtitleJa": "15年のリアル費用と7歳からの見守りサイン",
+    "rewardItemId": "item_cat_sunbed",
+    "rewardItemNameJa": "ひなたぼっこクッション",
+    "lessons": [
+      {
+        "lessonId": "cat_u5_l1",
+        "order": 1,
+        "titleJa": "猫と暮らす15年のリアル費用",
+        "icon": "coin",
+        "questions": [
+          {
+            "id": "q_cat_u5_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "室内飼いの猫ちゃんの平均寿命はどれくらい？",
+            "options": [
+              { "id": "a", "textJa": "およそ5〜7年ほど", "isCorrect": false },
+              { "id": "b", "textJa": "およそ15〜16歳前後（20歳近くまで生きる子も増えている）", "isCorrect": true }
+            ],
+            "explanationJa": "医療とフードの進歩により、完全室内飼いの猫は15年以上一緒に暮らすのが一般的になっています。15年先までの生活設計を考えてお迎えしましょう。",
+            "unlockGuideId": "guide_cat_life",
+            "sourceRef": "一般社団法人ペットフード協会 調査データ等をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "猫にかかる費用のうち、お迎え後に予想外に大きくなりやすいのは？",
+            "options": [
+              { "id": "a", "textJa": "おもちゃ代", "isCorrect": false },
+              { "id": "b", "textJa": "急なけが・病気の医療費や、シニア期の継続的な検査・療法食代", "isCorrect": true }
+            ],
+            "explanationJa": "動物には公的な健康保険がないため、入院や手術でまとまった医療費がかかることがあります。毎月の医療費積立やペット保険の検討が安心です。",
+            "unlockGuideId": "guide_cat_cost",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃんのお迎え前に、家族や一人暮らしの備えとして決めておくと安心なことは？",
+            "options": [
+              { "id": "a", "textJa": "飼い主が急に入院したときに預けられる家族・友人やペットシッターの連絡先", "isCorrect": true },
+              { "id": "b", "textJa": "猫は留守番が得意なので1週間分のエサを置けば誰にも頼らなくてよい", "isCorrect": false }
+            ],
+            "explanationJa": "「もしものときの預け先（セーフティネット）」を決めておくと、急な出張や体調不良でも猫ちゃんを守れます。",
+            "unlockGuideId": "guide_cat_life",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l1_4",
+            "type": "scenario_choice",
+            "promptJa": "猫用フードの袋に書かれた「総合栄養食」と「一般食（副食）」の違いは？",
+            "options": [
+              { "id": "a", "textJa": "総合栄養食はそれと水だけで必要な栄養を満たす主食、一般食はおやつ・トッピング用", "isCorrect": true },
+              { "id": "b", "textJa": "どちらも同じなので好きな方だけ毎日あげてよい", "isCorrect": false }
+            ],
+            "explanationJa": "一般食だけを与え続けると猫に必須のタウリン等の栄養が不足します。毎日の主食は必ず「総合栄養食」と表記されたものを選びましょう。",
+            "unlockGuideId": "guide_cat_food",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u5_l2",
+        "order": 2,
+        "titleJa": "7歳からのシニア見守りサイン",
+        "icon": "heart",
+        "questions": [
+          {
+            "id": "q_cat_u5_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "猫ちゃんが「シニア期（中高齢期）」の入り口とされる年齢の目安は？",
+            "options": [
+              { "id": "a", "textJa": "7歳ごろ（人でいう40代半ば）から定期健診を増やすのがおすすめ", "isCorrect": true },
+              { "id": "b", "textJa": "15歳を過ぎてから考えればよい", "isCorrect": false }
+            ],
+            "explanationJa": "猫は7歳ごろから少しずつ体力が変化し始めます。見た目には若々しくても、年1〜2回の健康診断（血液・尿検査等）を習慣にすると早期発見につながります。",
+            "unlockGuideId": "guide_cat_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "中高齢の猫ちゃんで「お水を飲む量とおしっこの量が急に増えた」ときに疑いたいのは？",
+            "options": [
+              { "id": "a", "textJa": "健康になってよく飲むようになった証拠", "isCorrect": false },
+              { "id": "b", "textJa": "慢性腎臓病や糖尿病・甲状腺の病気などのサインの可能性があるため病院へ相談", "isCorrect": true }
+            ],
+            "explanationJa": "猫は腎臓に負担がかかりやすい動物です。「多飲多尿」や「少しずつ体重が減る」は大切な初期サインなので、気づいたら早めに受診しましょう。",
+            "unlockGuideId": "guide_cat_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_cat_u5_l2_3",
+            "type": "scenario_choice",
+            "promptJa": "「高いキャットタワーに登らなくなった」「ジャンプをためらう」のも実は大切なサイン？",
+            "options": [
+              { "id": "a", "textJa": "はい、加齢による関節の痛み（変形性関節症など）が隠れていることがある", "isCorrect": true },
+              { "id": "b", "textJa": "ただ飽きただけなので気にする必要はない", "isCorrect": false }
+            ],
+            "explanationJa": "猫は痛みを隠すのが上手な動物です。段差を低くするステップを置いたり、かかりつけ医に相談することでシニア期も快適に過ごせます。",
+            "unlockGuideId": "guide_cat_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l2_4",
+            "type": "scenario_choice",
+            "promptJa": "シニア猫ちゃんのために、お部屋の環境をやさしく見直す工夫は？",
+            "options": [
+              { "id": "a", "textJa": "トイレのフチを低くする・食器に少し高さをつける・ベッドの近くに水を置く", "isCorrect": true },
+              { "id": "b", "textJa": "運動不足防止にトイレを2階に遠ざける", "isCorrect": false }
+            ],
+            "explanationJa": "動線を短くし、首や関節に負担のかからない食器の高さや低いトイレに替えるだけで、シニア猫の毎日の暮らしがぐっと楽になります。",
+            "unlockGuideId": "guide_cat_senior",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "cat_u5_l3",
+        "order": 3,
+        "titleJa": "動物病院のじょうずな活用法",
+        "icon": "health",
+        "questions": [
+          {
+            "id": "q_cat_u5_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "かかりつけの動物病院は、いつ探しておくのがベスト？",
+            "options": [
+              { "id": "a", "textJa": "元気なうち（お迎え直後）に健康診断で一度受診して相性を見ておく", "isCorrect": true },
+              { "id": "b", "textJa": "大けがをして救急が必要になったときに初めて探す", "isCorrect": false }
+            ],
+            "explanationJa": "普段の体重や健康状態を知っている「かかりつけ医」と、夜間・休日の救急病院の両方をスマホに登録しておくと安心です。",
+            "unlockGuideId": "guide_cat_vet",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "体調不良で受診するとき、獣医師さんに伝えると診察がスムーズになるものは？",
+            "options": [
+              { "id": "a", "textJa": "いつから・何回症状があるかのメモ、気になる動きの動画や排泄物の写真", "isCorrect": true },
+              { "id": "b", "textJa": "「なんとなく元気がない」と口頭だけで伝える", "isCorrect": false }
+            ],
+            "explanationJa": "猫は病院では緊張して症状を出さないことも多いです。おうちでの動画や写真があると獣医師さんが状況を正確に把握できます。",
+            "unlockGuideId": "guide_cat_vet",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "病院の待合室で猫ちゃんのストレスを和らげるひと工夫は？",
+            "options": [
+              { "id": "a", "textJa": "キャリーの上におうちのにおいがついたタオルやブランケットをかけて目隠しする", "isCorrect": true },
+              { "id": "b", "textJa": "キャリーから出して他の犬や猫にあいさつさせる", "isCorrect": false }
+            ],
+            "explanationJa": "見知らぬ動物や視線から守ってあげると猫はとても安心します。待合室では扉を開けず、静かにタオルをかけてあげましょう。",
+            "unlockGuideId": "guide_cat_vet",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_cat_u5_l3_4",
+            "type": "step_order",
+            "promptJa": "毎日の「1分健康チェック」のやさしい習慣を並べてみよう",
+            "steps": [
+              { "id": "s1", "textJa": "ごはんの食べっぷりと飲水量の変化を見る" },
+              { "id": "s2", "textJa": "トイレ掃除のときに尿の回数・便の状態を確認する" },
+              { "id": "s3", "textJa": "なでなでしながら体にしこり・毛並みの変化がないかそっと触れる" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "特別な道具はいりません。毎日のごはん・トイレ・なでなでの3つを見守るだけで、大切な変化にいち早く気づいてあげられます。",
+            "unlockGuideId": "guide_cat_health",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  }
+]

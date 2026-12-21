@@ -10,7 +10,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { FOOD_GUIDE, PET_IMAGES } from '../data/curriculum';
+import { CURRICULUM, FOOD_GUIDE, PET_IMAGES } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
 import { COLORS, FONTS, RADIUS } from '../theme';
 import { Lesson, PetMood, Question, SafetyLevel } from '../types';
@@ -126,10 +126,19 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
     onClose();
   };
 
+  const completedUnit = rewardItemId
+    ? CURRICULUM[species].find((u) => u.rewardItemId === rewardItemId)
+    : undefined;
+  const certLevel = completedUnit?.order ?? 1;
+  const certUnitTitle = completedUnit?.titleJa ?? 'お迎え＆おうち危険チェック';
+  const certRewardName =
+    completedUnit?.rewardItemNameJa ??
+    (species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション');
+
   const handleShareCert = async () => {
-    const text = `🐾 もふまな【お迎え守護レベル Lv.1 認定】\n${petName}（${
+    const text = `🐾 もふまな【守護レベル Lv.${certLevel} 認定】\n${petName}（${
       species === 'cat' ? '三毛ねこ' : '赤しば'
-    }）と一緒に「お迎え＆おうち危険チェック」をクリアしたよ！✨\nhttps://mofumana.unzoo.ai/`;
+    }）と一緒に「${certUnitTitle}」をクリアしたよ！✨\nhttps://mofumana.unzoo.ai/`;
     if (Platform.OS === 'web') {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).catch(() => {});
@@ -180,14 +189,14 @@ export const LessonModal: React.FC<Props> = ({ lesson, rewardItemId, onClose }) 
               </View>
             </View>
 
-            {/* Unit 1 Completion Certificate Card */}
+            {/* Unit Completion Certificate Card */}
             {rewardItemId && (
               <View style={styles.certCard}>
-                <Text style={styles.certBadge}>🏅 UNIT 1 クリア認定証</Text>
-                <Text style={styles.certTitle}>お迎え守護レベル Lv.1 認定</Text>
+                <Text style={styles.certBadge}>🏅 UNIT {certLevel} クリア認定証</Text>
+                <Text style={styles.certTitle}>守護レベル Lv.{certLevel} 認定</Text>
                 <Text style={styles.certBody}>
-                  {petName} と一緒に基本の安全チェックをマスターしました！{'\n'}
-                  お部屋に「{species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'}」が届いたよ♪
+                  {petName} と一緒に「{certUnitTitle}」をマスターしました！{'\n'}
+                  お部屋に「{certRewardName}」が届いたよ♪
                 </Text>
                 <Pressable onPress={handleShareCert} style={styles.shareBtn}>
                   <Text style={styles.shareBtnText}>✨ 認定結果をシェア / コピー</Text>

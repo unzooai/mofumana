@@ -1,0 +1,780 @@
+[
+  {
+    "packId": "core_dog",
+    "species": "dog",
+    "unitId": "dog_u2",
+    "order": 2,
+    "isPaid": false,
+    "titleJa": "いぬ語＆カーミングシグナル",
+    "subtitleJa": "あくび・鼻ぺろ・しっぽの高さで気持ちがわかる",
+    "rewardItemId": "item_dog_toys",
+    "rewardItemNameJa": "おもちゃバスケット",
+    "lessons": [
+      {
+        "lessonId": "dog_u2_l1",
+        "order": 1,
+        "titleJa": "カーミングシグナルを知ろう",
+        "icon": "dog_mood",
+        "questions": [
+          {
+            "id": "q_dog_u2_l1_1",
+            "type": "body_match",
+            "itemNameJa": "叱られているときや病院の待合室で大きな「あくび」をする",
+            "promptJa": "このあくびはどんな気持ちのサイン？",
+            "options": [
+              { "id": "a", "textJa": "話を聞いておらず退屈している", "isCorrect": false },
+              { "id": "b", "textJa": "緊張やストレスを落ち着かせようとしている（カーミングシグナル）", "isCorrect": true },
+              { "id": "c", "textJa": "今すぐお散歩に行きたいサイン", "isCorrect": false }
+            ],
+            "explanationJa": "犬は緊張や不安を感じたとき、自分や相手を落ち着かせるために「あくび」や「鼻をペロッと舐める」仕草をします。ふざけているわけではないので、やさしく安心させてあげましょう。",
+            "unlockGuideId": "guide_dog_calming",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l1_2",
+            "type": "body_match",
+            "itemNameJa": "お尻を高く上げて前足を伏せる「プレイバウ」",
+            "promptJa": "このポーズを見せたときの気持ちは？",
+            "options": [
+              { "id": "a", "textJa": "「いっしょに遊ぼう！」という楽しいお誘い", "isCorrect": true },
+              { "id": "b", "textJa": "お腹が痛くてうずくまっている", "isCorrect": false },
+              { "id": "c", "textJa": "警戒して威嚇している", "isCorrect": false }
+            ],
+            "explanationJa": "お辞儀をするように前足を低くしてお尻を上げるのは、犬同士や飼い主さんへの「これから楽しい遊びだよ！」という代表的な合図です。",
+            "unlockGuideId": "guide_dog_calming",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l1_3",
+            "type": "body_match",
+            "itemNameJa": "しっぽを後ろ足の間にギュッと巻き込んでいる",
+            "promptJa": "このときのワンちゃんの気持ちは？",
+            "options": [
+              { "id": "a", "textJa": "ご機嫌でリラックスしている", "isCorrect": false },
+              { "id": "b", "textJa": "強い怖さ・不安・緊張を感じている", "isCorrect": true },
+              { "id": "c", "textJa": "お腹がすいているサイン", "isCorrect": false }
+            ],
+            "explanationJa": "しっぽを足の間に挟むのは「怖いよ・降参だよ」という強い不安のサイン。無理に近づけず、安心できる距離をとってあげましょう。",
+            "unlockGuideId": "guide_dog_tail",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l1_4",
+            "type": "scenario_choice",
+            "promptJa": "犬が「しっぽを振っている」なら、いつでも喜んでいると言える？",
+            "options": [
+              { "id": "a", "textJa": "はい、しっぽが動いていれば必ずうれしい証拠", "isCorrect": false },
+              { "id": "b", "textJa": "いいえ、体を硬直させて高い位置で小刻みに振るときは警戒や興奮のこともある", "isCorrect": true }
+            ],
+            "explanationJa": "全身がやわらかく大きく揺れているときは喜びですが、体や口元がこわばって速く小刻みに振るときは警戒や強い緊張のサイン。体全体の様子を見て判断しましょう。",
+            "unlockGuideId": "guide_dog_tail",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u2_l2",
+        "order": 2,
+        "titleJa": "ほめて伸ばすやさしいしつけ",
+        "icon": "sparkle",
+        "questions": [
+          {
+            "id": "q_dog_u2_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "お留守番から帰ったらトイレ以外の場所で失敗していたよ。どう対応するのが効果的？",
+            "options": [
+              { "id": "a", "textJa": "時間が経ってから叱っても理由が伝わらないため、無言で片付けて次から成功をほめる", "isCorrect": true },
+              { "id": "b", "textJa": "失敗した場所に鼻を近づけて厳しく叱る", "isCorrect": false }
+            ],
+            "explanationJa": "犬は数秒以上前の行動と叱られた理由を結びつけられません。失敗は静かに消臭して片付け、トイレシートでできた瞬間にたっぷりほめるのが一番の近道です。",
+            "unlockGuideId": "guide_dog_train",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "「おすわり」や「まて」を教えるとき、ごほうびをいつあげると覚えやすい？",
+            "options": [
+              { "id": "a", "textJa": "できた瞬間（1〜2秒以内）に「いいこ！」と声をかけてすぐ渡す", "isCorrect": true },
+              { "id": "b", "textJa": "10分後にまとめてあげる", "isCorrect": false }
+            ],
+            "explanationJa": "できた直後にすぐほめてごほうびを渡すことで、「この行動をすると良いことがある！」と楽しく正確に覚えてくれます。",
+            "unlockGuideId": "guide_dog_train",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l2_3",
+            "type": "scenario_choice",
+            "promptJa": "初めて会うワンちゃんに挨拶するとき、正しい近づき方は？",
+            "options": [
+              { "id": "a", "textJa": "正面から頭の上へいきなり手を伸ばしてなでる", "isCorrect": false },
+              { "id": "b", "textJa": "飼い主さんに許可をもらい、横向きにしゃがんで手の甲のにおいを嗅いでもらう", "isCorrect": true }
+            ],
+            "explanationJa": "上から覆いかぶさる手は犬にとって怖く感じやすいです。必ず飼い主さんに「触っても大丈夫ですか？」と確認し、犬が自分から近づくのを待ちましょう。",
+            "unlockGuideId": "guide_dog_greet",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l2_4",
+            "type": "step_order",
+            "promptJa": "子犬期の「社会化（いろいろな音や人に慣れる）」のやさしい進め方を並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "おうちの中で抱っこや足拭き・生活音に少しずつ慣らす" },
+              { "id": "s2", "textJa": "混合ワクチン完了前は抱っこでお外の風や街の音を見学する" },
+              { "id": "s3", "textJa": "獣医師のOKが出たら短いお散歩から楽しくスタートする" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "無理に怖がらせず「楽しい経験＋おやつ」を積み重ねると、人にも街の音にも落ち着いて過ごせる子に育ちます。",
+            "unlockGuideId": "guide_dog_train",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u2_l3",
+        "order": 3,
+        "titleJa": "おもちゃ＆噛みあそびの安全ルール",
+        "icon": "toy",
+        "questions": [
+          {
+            "id": "q_dog_u2_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "ワンちゃん用のおもちゃを選ぶとき、誤飲を防ぐ大切な基準は？",
+            "options": [
+              { "id": "a", "textJa": "犬の口よりひと回り以上大きく、丸飲みできないサイズを選ぶ", "isCorrect": true },
+              { "id": "b", "textJa": "口にすっぽり入る小さいボールが一番くわえやすい", "isCorrect": false }
+            ],
+            "explanationJa": "口にすっぽり入るサイズのボールや、ちぎれたぬいぐるみの綿・ボタンは喉詰まりや腸閉塞の原因になります。体のサイズに合った丈夫なおもちゃを選びましょう。",
+            "unlockGuideId": "guide_dog_toy",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_dog_u2_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "引っ張りっこ遊びをしているとき、ワンちゃんが興奮しすぎてきたら？",
+            "options": [
+              { "id": "a", "textJa": "「ちょうだい」でおもちゃを離したらおやつをあげて一度クールダウンする", "isCorrect": true },
+              { "id": "b", "textJa": "力が尽きるまで激しく引っ張り続ける", "isCorrect": false }
+            ],
+            "explanationJa": "興奮が高まったら一度止まって落ち着く練習をしておくと、誤って危険なものをくわえたときも「ちょうだい」で安全に離してくれるようになります。",
+            "unlockGuideId": "guide_dog_toy",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l3_3",
+            "type": "food_judge",
+            "itemNameJa": "さつまいも（加熱・皮を除く・小さくほぐした少量）",
+            "promptJa": "しつけのごほうびおやつにどう？",
+            "correctLevel": "safe",
+            "explanationJa": "加熱して皮を除き、喉に詰まらせないよう小さくほぐした少量なら犬に人気のヘルシーおやつです。カロリーは1日の必要量の10%以内を目安にしましょう。",
+            "unlockGuideId": "food_sweetpotato",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u2_l3_4",
+            "type": "scenario_choice",
+            "promptJa": "お留守番の退屈対策として「知育トイ（中におやつが入るおもちゃ）」を使うメリットは？",
+            "options": [
+              { "id": "a", "textJa": "鼻や頭を使って楽しく過ごせ、家具のかじりやストレス軽減に役立つ", "isCorrect": true },
+              { "id": "b", "textJa": "お散歩に行かなくてもよくなる", "isCorrect": false }
+            ],
+            "explanationJa": "嗅覚を使う遊びは犬にとってとても満足度が高いです。初めて使う知育トイは、まず飼い主さんの目の前で安全に遊べるか確認してから留守番に使いましょう。",
+            "unlockGuideId": "guide_dog_toy",
+            "sourceRef": "一般動物行動学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_dog",
+    "species": "dog",
+    "unitId": "dog_u3",
+    "order": 3,
+    "isPaid": false,
+    "titleJa": "日本の季節・予防カレンダー",
+    "subtitleJa": "4月の狂犬病・5月のフィラリア・夏の肉球チェック",
+    "rewardItemId": "item_dog_leash",
+    "rewardItemNameJa": "おさんぽリード掛け",
+    "lessons": [
+      {
+        "lessonId": "dog_u3_l1",
+        "order": 1,
+        "titleJa": "春の予防と法律のルール",
+        "icon": "season",
+        "questions": [
+          {
+            "id": "q_dog_u3_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "日本で犬をお迎えしたときに法律（狂犬病予防法）で義務づけられていることは？",
+            "options": [
+              { "id": "a", "textJa": "自治体への生涯1回の登録（マイクロチップ登録含む）と、年1回の狂犬病予防注射", "isCorrect": true },
+              { "id": "b", "textJa": "お外を散歩する大型犬だけ登録すればよい", "isCorrect": false }
+            ],
+            "explanationJa": "室内飼いの小型犬であっても、生後91日以上の犬は登録と年1回の狂犬病予防注射が法律で定められています。交付される鑑札・注射済票は迷子札にもなります。",
+            "unlockGuideId": "guide_dog_law",
+            "sourceRef": "厚生労働省・環境省 狂犬病予防法解説資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "蚊が媒介する「フィラリア症」の予防薬で大切なポイントは？",
+            "options": [
+              { "id": "a", "textJa": "蚊を見かけた夏の間だけ1〜2回飲ませればOK", "isCorrect": false },
+              { "id": "b", "textJa": "予防開始前に動物病院で検査を受け、蚊がいなくなった翌月（秋〜初冬）まで毎月続ける", "isCorrect": true }
+            ],
+            "explanationJa": "フィラリア予防薬は「体内に入った幼虫をまとめて駆除する」しくみのため、蚊を見なくなった1か月後の最後の1回まで飲み切ることがとても重要です。",
+            "unlockGuideId": "guide_dog_filaria",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "草むらでのお散歩のあと気をつけたい「マダニ」を見つけたら、どう対処する？",
+            "options": [
+              { "id": "a", "textJa": "指で無理に引っ張ってつぶす", "isCorrect": false },
+              { "id": "b", "textJa": "口器が皮膚に残ったり感染症リスクがあるため、無理に取らず動物病院で処置してもらう", "isCorrect": true }
+            ],
+            "explanationJa": "マダニは無理に引き抜くと頭部が皮膚に残って化膿したり、人にもうつる感染症（SFTS等）のリスクがあります。日頃の予防薬と病院での処置が安心です。",
+            "unlockGuideId": "guide_dog_tick",
+            "sourceRef": "厚生労働省・環境省資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_dog_u3_l1_4",
+            "type": "scenario_choice",
+            "promptJa": "日本の梅雨〜秋にかけて増えやすいワンちゃんの皮膚・耳トラブル対策は？",
+            "options": [
+              { "id": "a", "textJa": "雨の日のお散歩後は足先・お腹・耳まわりをしっかり乾かし、通気よく保つ", "isCorrect": true },
+              { "id": "b", "textJa": "自然乾燥させた方が毛にやさしい", "isCorrect": false }
+            ],
+            "explanationJa": "湿気が残ると指の間や垂れ耳の中で菌が繁殖しやすくなります。タオルドライとぬるめのドライヤーでやさしく乾かしてあげましょう。",
+            "unlockGuideId": "guide_dog_season",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u3_l2",
+        "order": 2,
+        "titleJa": "夏のアスファルト＆熱中症ガード",
+        "icon": "water",
+        "questions": [
+          {
+            "id": "q_dog_u3_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "夏のお散歩前にアスファルトの熱さを確認する一番シンプルな方法は？",
+            "options": [
+              { "id": "a", "textJa": "飼い主さんの手の甲を地面に5秒当てて、熱いと感じたらお散歩を控える", "isCorrect": true },
+              { "id": "b", "textJa": "犬の肉球は厚いので昼間でも問題なく歩ける", "isCorrect": false }
+            ],
+            "explanationJa": "真夏のアスファルトは50〜60℃以上に達し、肉球のやけどや地面の照り返しによる熱中症を引き起こします。早朝や日が落ちて地面が冷めてから歩きましょう。",
+            "unlockGuideId": "guide_dog_summer",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "夏場に「5分だけコンビニに寄るから」と車内にワンちゃんを残してもいい？",
+            "options": [
+              { "id": "a", "textJa": "窓を少し開けておけば5分くらいは大丈夫", "isCorrect": false },
+              { "id": "b", "textJa": "数分で車内温度が急上昇し命に関わるため、短時間でも絶対に車内に残さない", "isCorrect": true }
+            ],
+            "explanationJa": "曇りの日や窓を少し開けた状態でも車内は短時間で危険温度に達します。お買い物時はペット同伴不可の場所へ連れて行かない計画が大切です。",
+            "unlockGuideId": "guide_dog_summer",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_dog_u3_l2_3",
+            "type": "food_judge",
+            "itemNameJa": "スイカ（種と皮を除いた赤い果肉・少量）",
+            "promptJa": "夏の水分補給おやつとしてワンちゃんにどう？",
+            "correctLevel": "safe",
+            "explanationJa": "種と皮を必ず取り除き、冷やしすぎない赤い果肉を少量なら犬の水分補給に人気です。あげすぎるとお腹がゆるくなることがあるので少量にとどめましょう。",
+            "unlockGuideId": "food_watermelon",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l2_4",
+            "type": "step_order",
+            "promptJa": "お散歩中に熱中症が疑われる（激しい息切れ・ぐったり等）ときの応急手順を並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "すぐ日陰や冷房の効いた涼しい場所へ移動する" },
+              { "id": "s2", "textJa": "常温に近い水で体（首・脇・内股）を濡らし風を当てて冷やす" },
+              { "id": "s3", "textJa": "意識があってもすぐ動物病院へ電話し受診する" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "氷水で急激に冷やすと血管が収縮してかえって熱が逃げにくくなることがあります。水道水程度で冷やしながら、速やかに動物病院へ連絡しましょう。",
+            "unlockGuideId": "guide_dog_summer",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u3_l3",
+        "order": 3,
+        "titleJa": "冬の防寒と毎日のボディケア",
+        "icon": "health",
+        "questions": [
+          {
+            "id": "q_dog_u3_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "冬の寒い日のお散歩、ワンちゃんにとって気をつけたいことは？",
+            "options": [
+              { "id": "a", "textJa": "暖かい部屋から急に極寒の玄関へ出ず、寒さに弱い犬種やシニア犬は服や暖かい時間帯を活用する", "isCorrect": true },
+              { "id": "b", "textJa": "犬は毛皮があるのでどんな犬種でも寒さはまったく平気", "isCorrect": false }
+            ],
+            "explanationJa": "シングルコートの小型犬や子犬・シニア犬は寒さに弱く、急な温度差は心臓や関節に負担になります。日中の暖かい時間帯を選ぶなどの工夫が安心です。",
+            "unlockGuideId": "guide_dog_winter",
+            "sourceRef": "一般飼育知識をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "お散歩から帰ったあとの足ケアとしてやさしいのは？",
+            "options": [
+              { "id": "a", "textJa": "毎回石けんでゴシゴシ洗う", "isCorrect": false },
+              { "id": "b", "textJa": "ぬるま湯で濡らしたタオルでやさしく拭き、指の間を乾かして肉球のひび割れをチェックする", "isCorrect": true }
+            ],
+            "explanationJa": "洗いすぎや湿気の残りは皮膚炎の原因になります。濡れタオル＋乾拭きと、冬の乾燥時期は犬用肉球クリームでの保湿もおすすめです。",
+            "unlockGuideId": "guide_dog_care",
+            "sourceRef": "一般飼育知識をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "ワンちゃんの歯周病予防で最も効果的とされている毎日の習慣は？",
+            "options": [
+              { "id": "a", "textJa": "犬用歯ブラシ・シートで歯垢が歯石になる前にやさしくケアする", "isCorrect": true },
+              { "id": "b", "textJa": "硬い骨やひづめだけを噛ませておけば歯みがき不要", "isCorrect": false }
+            ],
+            "explanationJa": "犬の歯垢はわずか数日で歯石になりやすいです。硬すぎるおやつは歯が欠けることもあるため、犬用歯ブラシでのやさしいケアを習慣にしましょう。",
+            "unlockGuideId": "guide_dog_dental",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u3_l3_4",
+            "type": "food_judge",
+            "itemNameJa": "かぼちゃ（加熱・皮と種を除く・味付けなし）",
+            "promptJa": "秋冬のごほうびトッピングとしてワンちゃんにどう？",
+            "correctLevel": "safe",
+            "explanationJa": "柔らかく加熱して冷ました少量なら、食物繊維やビタミンを含む人気のおやつ・トッピングになります。味付けはせず、あげすぎに注意しましょう。",
+            "unlockGuideId": "food_pumpkin",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_dog",
+    "species": "dog",
+    "unitId": "dog_u4",
+    "order": 4,
+    "isPaid": false,
+    "titleJa": "防災「同行避難」＆お散歩マナー",
+    "subtitleJa": "避難所のルール・クレート慣らし・マナー水",
+    "rewardItemId": "item_dog_bousai",
+    "rewardItemNameJa": "安心防災リュック",
+    "lessons": [
+      {
+        "lessonId": "dog_u4_l1",
+        "order": 1,
+        "titleJa": "犬との「同行避難」と防災バッグ",
+        "icon": "shield",
+        "questions": [
+          {
+            "id": "q_dog_u4_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "災害時の避難先でワンちゃんが落ち着いて過ごすために、普段から慣らしておきたいものは？",
+            "options": [
+              { "id": "a", "textJa": "クレート（ハウス）の中で静かに休む練習と、基本的な「まて」「おすわり」", "isCorrect": true },
+              { "id": "b", "textJa": "避難所ではみんな犬好きなので特に準備は不要", "isCorrect": false }
+            ],
+            "explanationJa": "避難所には犬が苦手な方やアレルギーの方もいます。クレートを安心できるお部屋として覚えておくと、犬自身のストレスも大きく減らせます。",
+            "unlockGuideId": "guide_dog_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "犬の防災リュックに入れておくと特に重要なアイテムの組み合わせは？",
+            "options": [
+              { "id": "a", "textJa": "5〜7日分のフード・水・予備のリード・排泄用品・常備薬・ワクチン証明書コピー", "isCorrect": true },
+              { "id": "b", "textJa": "おやつ1袋とおもちゃだけ", "isCorrect": false }
+            ],
+            "explanationJa": "リードが切れたときの予備や、避難所受け入れ時に確認されることがある狂犬病・混合ワクチンの接種記録（スマホ写真＋紙コピー）があると安心です。",
+            "unlockGuideId": "guide_dog_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "地震直後、驚いたワンちゃんが玄関から飛び出さないための大切な行動は？",
+            "options": [
+              { "id": "a", "textJa": "ドアを開ける前にまず首輪・ハーネスとリードをしっかり装着する", "isCorrect": true },
+              { "id": "b", "textJa": "名前を呼べばついてくるのでリードなしで外に出る", "isCorrect": false }
+            ],
+            "explanationJa": "普段は呼び戻しができる子でも、地震やサイレンの音でパニックになり走り去ってしまうことがあります。迷子札・鑑札・マイクロチップ登録の多重対策も心強いです。",
+            "unlockGuideId": "guide_dog_bousai",
+            "sourceRef": "環境省 人とペットの災害対策ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l1_4",
+            "type": "step_order",
+            "promptJa": "クレート（ハウス）を大好きな場所にする練習の順番を並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "扉を外すか開けたままお部屋に置き、中に好きなおやつをまく" },
+              { "id": "s2", "textJa": "自分から入ってくつろげるようになったら、数秒だけ扉を閉めてほめる" },
+              { "id": "s3", "textJa": "少しずつ扉を閉める時間を伸ばし、安心できる寝床にする" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "叱ったときの「お仕置き部屋」にするとクレートが嫌いになってしまいます。いつも「おやつや安心がもらえる秘密基地」にしましょう。",
+            "unlockGuideId": "guide_dog_crate",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u4_l2",
+        "order": 2,
+        "titleJa": "街で愛されるお散歩マナー",
+        "icon": "walk",
+        "questions": [
+          {
+            "id": "q_dog_u4_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "日本のお散歩で「マナー水（お水入りペットボトル）」を持ち歩く理由は？",
+            "options": [
+              { "id": "a", "textJa": "おしっこしてしまった場所を水で流して、においや汚れを残さないため", "isCorrect": true },
+              { "id": "b", "textJa": "お散歩バッグの重りにするため", "isCorrect": false }
+            ],
+            "explanationJa": "おしっこはなるべく自宅で済ませてから出発し、外でしてしまった場合は人や家の塀・電柱を避け、マナー水でしっかり流すのが日本のやさしいマナーです。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "伸縮リード（フレキシブルリード）を使うとき、車道沿いや人通りの多い道では？",
+            "options": [
+              { "id": "a", "textJa": "自由に走れるように長く伸ばしたまま歩く", "isCorrect": false },
+              { "id": "b", "textJa": "飛び出し事故や通行人との接触を防ぐため、必ず短くロックするか通常のリードを使う", "isCorrect": true }
+            ],
+            "explanationJa": "道路や交差点でリードが伸びていると自転車や車との接触事故につながります。街中では飼い主さんのすぐそばを歩ける長さに保ちましょう。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l2_3",
+            "type": "scenario_choice",
+            "promptJa": "お散歩中に他の犬とすれ違うとき、お互いに気持ちよく挨拶するためのマナーは？",
+            "options": [
+              { "id": "a", "textJa": "相手が犬嫌いや療養中のこともあるので、まず相手の飼い主さんに近づいてよいか確認する", "isCorrect": true },
+              { "id": "b", "textJa": "犬同士はみんな仲良しなので無言で近づける", "isCorrect": false }
+            ],
+            "explanationJa": "シニア犬・怖がりな子・トレーニング中の子など事情はさまざま。アイコンタクトや一言の確認がトラブルを防ぎます。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l2_4",
+            "type": "scenario_choice",
+            "promptJa": "お散歩中、道端の草むらに落ちているものをクンクンしているとき気をつけたいのは？",
+            "options": [
+              { "id": "a", "textJa": "タバコの吸い殻・除草剤・食べ残しの骨などの拾い食いを防ぐため足元をよく見る", "isCorrect": true },
+              { "id": "b", "textJa": "犬は危険なものを自分で見分けられるので自由に食べさせてOK", "isCorrect": false }
+            ],
+            "explanationJa": "拾い食いは中毒や誤飲の大きな原因です。特に夜のお散歩ではライトを携帯して足元の安全を確認しましょう。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u4_l3",
+        "order": 3,
+        "titleJa": "ハーネス・首輪の抜け防止チェック",
+        "icon": "home",
+        "questions": [
+          {
+            "id": "q_dog_u4_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "柴犬など首周りがしっかりした犬種のお散歩でよくある「首輪抜け（すっぽ抜け）」を防ぐコツは？",
+            "options": [
+              { "id": "a", "textJa": "指が1〜2本入る適正フィットを毎回確認し、怖がりな子はダブルリード（首輪＋ハーネス）にする", "isCorrect": true },
+              { "id": "b", "textJa": "苦しくないように拳が入るくらいゆるゆるにつける", "isCorrect": false }
+            ],
+            "explanationJa": "後ろずさりした瞬間にゆるい首輪やハーネスは簡単に抜けてしまいます。お出かけ前にバックルの劣化とフィット感をひと確認しましょう。",
+            "unlockGuideId": "guide_dog_harness",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "お散歩中のウンチ処理として正しいマナーは？",
+            "options": [
+              { "id": "a", "textJa": "公園の茂みに隠しておけば土に還る", "isCorrect": false },
+              { "id": "b", "textJa": "必ず袋に入れて自宅へ持ち帰り、自治体のルールに従って処分する", "isCorrect": true }
+            ],
+            "explanationJa": "フンの持ち帰りは飼い主の基本マナーであり、感染症の拡散防止や地域との良好な関係づくりにつながります。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "環境省 住宅密集地における犬猫の適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "ドッグランを利用する前に必ずチェックしておきたいことは？",
+            "options": [
+              { "id": "a", "textJa": "狂犬病・混合ワクチン証明書などの利用規約、小型犬エリア区分、二重扉の閉め忘れ防止", "isCorrect": true },
+              { "id": "b", "textJa": "飼い主はベンチでスマホを見ていて犬だけで自由に遊ばせる", "isCorrect": false }
+            ],
+            "explanationJa": "ドッグランでは自分の愛犬から目を離さず、二重扉は片方が完全に閉まってからもう一方を開けるのが安全の鉄則です。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "一般飼育知識をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u4_l3_4",
+            "type": "scenario_choice",
+            "promptJa": "夕方や夜の暗い時間帯にお散歩するときの安全アイテムは？",
+            "options": [
+              { "id": "a", "textJa": "光るLED首輪や反射材つきリード・ハーネスをつけて車や自転車から見えやすくする", "isCorrect": true },
+              { "id": "b", "textJa": "犬は夜目が利くので特に目印はいらない", "isCorrect": false }
+            ],
+            "explanationJa": "暗い道ではドライバーから足元の犬が見えにくくなります。反射材やライトをつけるだけで事故リスクを大きく減らせます。",
+            "unlockGuideId": "guide_dog_walk",
+            "sourceRef": "一般飼育知識をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "packId": "core_dog",
+    "species": "dog",
+    "unitId": "dog_u5",
+    "order": 5,
+    "isPaid": false,
+    "titleJa": "シニア犬のケアと一生の費用",
+    "subtitleJa": "15年のリアル費用と7歳からの関節・心臓ケア",
+    "rewardItemId": "item_dog_mat",
+    "rewardItemNameJa": "すべり止めふわふわマット",
+    "lessons": [
+      {
+        "lessonId": "dog_u5_l1",
+        "order": 1,
+        "titleJa": "犬と暮らす15年のリアル費用",
+        "icon": "coin",
+        "questions": [
+          {
+            "id": "q_dog_u5_l1_1",
+            "type": "scenario_choice",
+            "promptJa": "日本で暮らすワンちゃんの平均寿命の目安は？",
+            "options": [
+              { "id": "a", "textJa": "およそ6〜8歳ほど", "isCorrect": false },
+              { "id": "b", "textJa": "およそ14〜15歳前後（小型犬・柴犬は15歳以上も珍しくない）", "isCorrect": true }
+            ],
+            "explanationJa": "ワンちゃんとは14〜15年、あるいはそれ以上の長い時間を一緒に歩みます。ライフステージの変化も見据えてお迎え計画を立てましょう。",
+            "unlockGuideId": "guide_dog_life",
+            "sourceRef": "一般社団法人ペットフード協会 調査データ等をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l1_2",
+            "type": "scenario_choice",
+            "promptJa": "犬をお迎えしたあと、毎年の固定費として忘れずに見積もっておきたいのは？",
+            "options": [
+              { "id": "a", "textJa": "フード・シーツ代に加え、狂犬病・混合ワクチン・フィラリア/ノミダニ予防・トリミングや医療費積立", "isCorrect": true },
+              { "id": "b", "textJa": "最初のケージ代だけで、あとはほとんどかからない", "isCorrect": false }
+            ],
+            "explanationJa": "犬は毎年の予防医療費や犬種によっては定期トリミング代もかかります。さらに急な病気・手術に備えた積立やペット保険の検討が安心です。",
+            "unlockGuideId": "guide_dog_cost",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l1_3",
+            "type": "scenario_choice",
+            "promptJa": "ワンちゃんに「おやつ」をあげる量の目安として健康的なのは？",
+            "options": [
+              { "id": "a", "textJa": "1日に必要な総カロリーの10%以内を目安にし、そのぶん主食を調整する", "isCorrect": true },
+              { "id": "b", "textJa": "欲しがるだけいくらでもあげてよい", "isCorrect": false }
+            ],
+            "explanationJa": "肥満は関節（膝蓋骨脱臼・ヘルニア）や心臓・呼吸器に大きな負担をかけます。小さくちぎって回数を増やすと、少ない量でも大満足してくれます。",
+            "unlockGuideId": "guide_dog_food",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l1_4",
+            "type": "food_judge",
+            "itemNameJa": "にんじん（柔らかく茹でて細かく刻んだ少量）",
+            "promptJa": "体重管理中のワンちゃんのヘルシーなトッピングにどう？",
+            "correctLevel": "safe",
+            "explanationJa": "生は消化しにくいため、味付けせず柔らかく茹でて細かく刻んだ少量ならヘルシーなトッピングに使いやすい野菜です。",
+            "unlockGuideId": "food_carrot",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u5_l2",
+        "order": 2,
+        "titleJa": "7歳からの関節＆心臓見守り",
+        "icon": "heart",
+        "questions": [
+          {
+            "id": "q_dog_u5_l2_1",
+            "type": "scenario_choice",
+            "promptJa": "室内で暮らすワンちゃんの関節（膝や腰）を守るため、お部屋で一番おすすめの対策は？",
+            "options": [
+              { "id": "a", "textJa": "フローリングに滑り止めマットやラグを敷き、ソファの飛び降りを防ぐスロープ等を置く", "isCorrect": true },
+              { "id": "b", "textJa": "ツルツルの床の方がお掃除しやすいのでそのままにする", "isCorrect": false }
+            ],
+            "explanationJa": "滑りやすい床は若い頃から足腰に負担をかけ、シニア期の関節トラブルにつながります。滑り止めマット＋足裏の毛のカットでぐっと歩きやすくなります。",
+            "unlockGuideId": "guide_dog_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l2_2",
+            "type": "scenario_choice",
+            "promptJa": "中高齢のワンちゃんで「お散歩を途中で嫌がる・乾いた咳（ケホッ）が増えた・寝ているときの呼吸が速い」ときに気をつけたいのは？",
+            "options": [
+              { "id": "a", "textJa": "歳のせいだからそのまま見守る", "isCorrect": false },
+              { "id": "b", "textJa": "心臓や呼吸器の病気のサインの可能性があるため、早めに動物病院で聴診・検査を受ける", "isCorrect": true }
+            ],
+            "explanationJa": "小型犬やシニア犬では心臓病（僧帽弁閉鎖不全症など）が比較的多く見られます。早期に気づいて適切なケアを始めることで、穏やかな時間を長く守れます。",
+            "unlockGuideId": "guide_dog_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": true
+          },
+          {
+            "id": "q_dog_u5_l2_3",
+            "type": "scenario_choice",
+            "promptJa": "シニア犬のお散歩はどう続けるのがやさしい？",
+            "options": [
+              { "id": "a", "textJa": "無理のない距離・ペースに調整し、歩けなくなってもカート等でお外の空気やにおいを楽しむ", "isCorrect": true },
+              { "id": "b", "textJa": "シニアになったらお散歩は完全にやめて一切外に出さない", "isCorrect": false }
+            ],
+            "explanationJa": "外の風やにおいを感じることはシニア犬の脳の刺激や気分転換にとても良い影響があります。その日の体調に合わせて楽しく続けましょう。",
+            "unlockGuideId": "guide_dog_senior",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l2_4",
+            "type": "scenario_choice",
+            "promptJa": "シニア犬がごはんを食べやすくなる工夫は？",
+            "options": [
+              { "id": "a", "textJa": "食器台で少し高さを出して首や腰の負担を減らし、ドライフードはぬるま湯でふやかす", "isCorrect": true },
+              { "id": "b", "textJa": "噛む力を鍛えるためにさらに硬い大粒フードに変える", "isCorrect": false }
+            ],
+            "explanationJa": "少し温めてふやかすと香りが立って食欲もわき、同時に水分補給もできます。食べやすい姿勢を作ってあげましょう。",
+            "unlockGuideId": "guide_dog_senior",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      },
+      {
+        "lessonId": "dog_u5_l3",
+        "order": 3,
+        "titleJa": "ずっと元気を守る病院＆毎日の習慣",
+        "icon": "health",
+        "questions": [
+          {
+            "id": "q_dog_u5_l3_1",
+            "type": "scenario_choice",
+            "promptJa": "ワンちゃんを7歳ごろから年1〜2回の定期健診に連れて行くメリットは？",
+            "options": [
+              { "id": "a", "textJa": "元気なときの基準値（体重・血液データ）がわかり、病気の小さな変化を早く見つけられる", "isCorrect": true },
+              { "id": "b", "textJa": "症状が出てから行けばいつでも同じなので健診は不要", "isCorrect": false }
+            ],
+            "explanationJa": "犬の1年は人の約4〜5年分に相当すると言われます。春のフィラリア検査のついでに血液検査を一緒にお願いすると負担も少なくおすすめです。",
+            "unlockGuideId": "guide_dog_vet",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l3_2",
+            "type": "scenario_choice",
+            "promptJa": "ワンちゃんの体に「しこり」や「歩き方の違和感」を見つけたとき、受診時に役立つ準備は？",
+            "options": [
+              { "id": "a", "textJa": "いつ気づいたかのメモと、おうちでの歩き方や気になる仕草をスマホで撮った動画", "isCorrect": true },
+              { "id": "b", "textJa": "病院に着いてから思い出せる範囲だけ話す", "isCorrect": false }
+            ],
+            "explanationJa": "病院では緊張して普通に歩いてしまうワンちゃんも多いです。普段の短い動画があると診断の大きな助けになります。",
+            "unlockGuideId": "guide_dog_vet",
+            "sourceRef": "公開獣医学資料をもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l3_3",
+            "type": "scenario_choice",
+            "promptJa": "おうちでワンちゃんの「適正体重（太りすぎ・痩せすぎ）」を見る簡単な目安は？",
+            "options": [
+              { "id": "a", "textJa": "上から見て腰に適度なくびれがあり、胸をそっとなでると肋骨に触れられる（BCSチェック）", "isCorrect": true },
+              { "id": "b", "textJa": "丸々とくびれがないほうが元気に見える", "isCorrect": false }
+            ],
+            "explanationJa": "ボディ・コンディション・スコア（BCS）で体型チェックを習慣にすると、犬種ごとの個体差に合った理想体重を保ちやすくなります。",
+            "unlockGuideId": "guide_dog_health",
+            "sourceRef": "環境省 ペットフード・ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          },
+          {
+            "id": "q_dog_u5_l3_4",
+            "type": "step_order",
+            "promptJa": "愛犬と長く元気に暮らすための「毎日の見守り3ステップ」を並べよう",
+            "steps": [
+              { "id": "s1", "textJa": "ごはんの食欲と、飲水量に急な増減がないか確認する" },
+              { "id": "s2", "textJa": "お散歩やトイレで尿の色・便のかたさ・歩き方をチェックする" },
+              { "id": "s3", "textJa": "ブラッシングやなでなでで耳・口・皮膚・肉球をやさしく触れる" }
+            ],
+            "correctOrder": ["s1", "s2", "s3"],
+            "explanationJa": "スキンシップを兼ねた毎日の見守りが、いちばん確かな健康管理です。これからも大好きなパートナーと安心で楽しい毎日を過ごそうね！",
+            "unlockGuideId": "guide_dog_health",
+            "sourceRef": "環境省 適正飼養ガイドラインをもとに作成",
+            "showEmergencyNotice": false
+          }
+        ]
+      }
+    ]
+  }
+]

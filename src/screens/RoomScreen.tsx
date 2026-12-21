@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { getLifecycleStage, PET_IMAGES, ROOM_ASSETS } from '../data/curriculum';
+import { getLifecycleStage, PET_IMAGES, ROOM_ASSETS, ROOM_ITEM_CATALOG } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
 import { COLORS, FONTS, RADIUS } from '../theme';
 import { PetMood } from '../types';
@@ -48,6 +48,10 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
   const hasCatBed = progress.unlockedItems.includes('item_cat_bed_01');
   const hasDogBed = progress.unlockedItems.includes('item_dog_bed_01');
   const showBed = species === 'cat' ? hasCatBed : hasDogBed;
+  const roomCatalog = ROOM_ITEM_CATALOG[species];
+  const unlockedForSpecies = roomCatalog.filter((item) =>
+    progress.unlockedItems.includes(item.id)
+  );
 
   const [mood, setMood] = useState<PetMood>('idle');
   const [particles, setParticles] = useState<Particle[]>([]);
@@ -309,20 +313,22 @@ export const RoomScreen: React.FC<Props> = ({ onGoLearn }) => {
 
       {/* Unlocked Room Decor */}
       <View style={styles.decorCard}>
-        <Text style={styles.sectionTitle}>🏡 お部屋のアイテム</Text>
-        {!showBed ? (
+        <Text style={styles.sectionTitle}>
+          🏡 お部屋のアイテム（{unlockedForSpecies.length}/{roomCatalog.length} 獲得）
+        </Text>
+        {unlockedForSpecies.length === 0 ? (
           <Text style={styles.emptyDecor}>
-            Unit 1 をクリアすると「
-            {species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'}
-            」がお部屋に届くよ！
+            Unit 1〜5 をクリアすると、ベッド・キャットタワー・防災リュックなど全5種類のアイテムがお部屋に届くよ！
           </Text>
         ) : (
           <View style={styles.decorChips}>
-            <View style={styles.decorChip}>
-              <Text style={styles.decorChipText}>
-                🛏️ {species === 'cat' ? 'ふわふわお迎えベッド' : 'あったかお迎えクッション'} 設置中 ✨
-              </Text>
-            </View>
+            {unlockedForSpecies.map((item) => (
+              <View key={item.id} style={styles.decorChip}>
+                <Text style={styles.decorChipText}>
+                  {item.emoji} {item.nameJa} ✨
+                </Text>
+              </View>
+            ))}
           </View>
         )}
       </View>

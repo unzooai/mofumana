@@ -10,6 +10,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { CURRICULUM, ROOM_ITEM_CATALOG } from '../data/curriculum';
 import { useAppState } from '../store/AppStateContext';
 import { COLORS, RADIUS } from '../theme';
 
@@ -179,13 +180,20 @@ export const SettingsScreen: React.FC = () => {
         )}
       </View>
 
-      {/* Roadmap Card */}
+      {/* Learning Stats Card */}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>🌱 今後のアップデート予定</Text>
+        <Text style={styles.cardTitle}>📊 これまでの学習きろく</Text>
         <Text style={styles.cardDesc}>
-          ・Unit 2〜5（ねこ語・いぬ語、四季の予防、防災「同行避難」、シニアケア）{'\n'}
-          ・新しい犬種・猫種パートナーの追加{'\n'}
-          ・ホーム画面ウィジェット対応
+          ・クリア済みレッスン：{progress.completedLessons.length} /{' '}
+          {CURRICULUM.cat.reduce((s, u) => s + u.lessons.length, 0) +
+            CURRICULUM.dog.reduce((s, u) => s + u.lessons.length, 0)}
+          {'\n'}
+          ・獲得アイテム：{progress.unlockedItems.length} /{' '}
+          {ROOM_ITEM_CATALOG.cat.length + ROOM_ITEM_CATALOG.dog.length}
+          {'\n'}
+          ・なかよし度：🐱 {progress.affection.cat} ／ 🐶 {progress.affection.dog}
+          {'\n'}
+          ・なぐさめクッキー：{progress.comfortCookies} 個
         </Text>
       </View>
 
